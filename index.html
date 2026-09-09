@@ -40,12 +40,13 @@
       overflow-x: hidden;
     }
 
+    /* 여백 축소 */
     header {
       background-color: #070e1b;
-      padding: 12px 14px;
+      padding: 8px 10px; 
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       border-bottom: 1px solid var(--border-color);
       position: sticky;
       top: 0;
@@ -67,13 +68,14 @@
     }
 
     .title-logo {
-      height: 22px;
+      height: 24px;
       width: auto;
       border-radius: 4px;
     }
 
+    /* 글자 크기 최대화 */
     .logo-text h1 {
-      font-size: 15px;
+      font-size: 17px; 
       font-weight: 800;
       color: var(--accent-gold);
       letter-spacing: -0.5px;
@@ -83,18 +85,19 @@
     }
 
     .logo-text p {
-      font-size: 10px;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
+    /* 버튼 여백 최소화, 글자 확대 */
     .sync-btn {
       background: #1b2a47;
       color: #fff;
       border: 1px solid #2c3e60;
-      padding: 6px 10px;
+      padding: 4px 8px; 
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 13px; 
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -125,9 +128,9 @@
       background: rgba(14, 27, 49, 0.95);
       border: 1px solid var(--accent-green);
       color: #2ecc71;
-      padding: 7px 14px;
+      padding: 5px 12px;
       border-radius: 20px;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 600;
       box-shadow: 0 4px 15px rgba(0,0,0,0.5);
       z-index: 2000;
@@ -155,14 +158,15 @@
 
     .nav-tabs::-webkit-scrollbar { display: none; }
 
+    /* 탭 여백 줄이고 글자 키움 */
     .nav-tab {
       background: transparent;
       color: var(--text-muted);
       border: none;
-      padding: 7px 10px;
+      padding: 5px 8px; 
       border-radius: 6px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 14px; 
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
@@ -176,7 +180,7 @@
 
     main {
       width: 100%;
-      padding: 12px 10px 40px;
+      padding: 10px 8px 40px;
       flex: 1;
     }
 
@@ -189,20 +193,21 @@
       display: block;
     }
 
+    /* 카드 여백 축소 */
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 10px;
-      padding: 14px 10px;
-      margin-bottom: 14px;
+      padding: 10px 8px;
+      margin-bottom: 12px;
       width: 100%;
     }
 
     .card-title {
-      font-size: 14px;
+      font-size: 16px; 
       font-weight: 700;
       color: var(--accent-gold);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -213,15 +218,16 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       width: 100%;
     }
 
+    /* KPI 카드 여백 축소 */
     .kpi-card {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 12px 10px;
+      padding: 8px 8px; 
       position: relative;
       overflow: hidden;
       cursor: pointer;
@@ -248,10 +254,11 @@
     .kpi-card.blue::after { background: var(--accent-blue); }
     .kpi-card.red::after { background: var(--accent-red); }
 
-    .kpi-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
-    .kpi-value { font-size: 18px; font-weight: 800; color: var(--text-white); }
-    .kpi-sub { font-size: 10px; color: var(--accent-gold); margin-top: 3px; }
-    .click-hint { font-size: 9px; color: var(--accent-gold); font-weight: normal; }
+    /* 글자 큼직하게 */
+    .kpi-label { font-size: 13px; color: var(--text-muted); margin-bottom: 2px; display: flex; justify-content: space-between; }
+    .kpi-value { font-size: 22px; font-weight: 800; color: var(--text-white); }
+    .kpi-sub { font-size: 12px; color: var(--accent-gold); margin-top: 2px; }
+    .click-hint { font-size: 11px; color: var(--accent-gold); font-weight: normal; }
 
     .table-container {
       width: 100%;
@@ -262,10 +269,11 @@
       position: relative;
     }
 
+    /* 표 글자 확대 및 셀 여백 축소 */
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 14px; 
       text-align: left;
     }
 
@@ -273,14 +281,14 @@
       background: #091325;
       color: var(--accent-gold);
       font-weight: 700;
-      padding: 8px 6px;
+      padding: 6px 4px; 
       border-bottom: 2px solid var(--border-color);
       white-space: nowrap;
       text-align: center;
     }
 
     td {
-      padding: 8px 6px;
+      padding: 6px 4px; 
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
       color: #e1e7f0;
       white-space: nowrap;
@@ -362,11 +370,12 @@
       transition: background 0.15s ease;
     }
 
+    /* 뱃지 글자 확대 */
     .badge {
       display: inline-block;
-      padding: 2px 5px;
+      padding: 2px 4px;
       border-radius: 10px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -380,31 +389,32 @@
       background: rgba(229, 169, 59, 0.2); 
       color: var(--accent-gold); 
       border: 1px solid var(--accent-gold); 
-      font-size: 9px; 
+      font-size: 11px; 
       border-radius: 4px; 
-      padding: 1px 4px; 
+      padding: 1px 3px; 
       display: inline-block;
     }
     
     .badge-none { color: #556885; }
 
     .honor-th-title {
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--accent-gold);
       line-height: 1.2;
     }
     .honor-th-date {
-      font-size: 10px;
+      font-size: 12px;
       color: #8fa0be;
       margin-top: 2px;
       font-weight: normal;
     }
 
+    /* 필터 버튼 글자 확대 */
     .filter-bar {
       display: flex;
-      gap: 3px;
-      margin-bottom: 10px;
+      gap: 4px;
+      margin-bottom: 8px;
       overflow-x: auto;
       padding-bottom: 4px;
       scrollbar-width: none;
@@ -416,9 +426,9 @@
       background: var(--card-inner);
       color: var(--text-muted);
       border: 1px solid var(--border-color);
-      padding: 4px 8px;
+      padding: 3px 6px; 
       border-radius: 5px;
-      font-size: 11px;
+      font-size: 13px; 
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
@@ -447,13 +457,14 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
+    /* 필드 카드 글자 확대, 여백 최소화 */
     .field-card {
       background: var(--card-inner);
       border-radius: 8px;
-      padding: 10px;
+      padding: 6px 8px; 
       border: 1px solid var(--border-color);
       cursor: pointer;
       transition: all 0.2s ease;
@@ -466,15 +477,15 @@
       background: #1e335a;
     }
 
-    .field-name { font-size: 12px; color: #cbd5e1; font-weight: 600; text-align: left; }
-    .field-stat { font-size: 13px; font-weight: bold; color: var(--accent-gold); margin: 4px 0; text-align: left; }
-    .field-click-tip { font-size: 9px; color: #8fa0be; margin-top: 4px; text-align: right; }
+    .field-name { font-size: 14px; color: #cbd5e1; font-weight: 600; text-align: left; }
+    .field-stat { font-size: 16px; font-weight: bold; color: var(--accent-gold); margin: 2px 0; text-align: left; }
+    .field-click-tip { font-size: 11px; color: #8fa0be; margin-top: 2px; text-align: right; }
 
     .overview-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 12px;
     }
     @media (max-width: 600px) {
       .overview-grid {
@@ -485,31 +496,32 @@
       background: #0b172d;
       border: 1px solid var(--border-color);
       border-radius: 6px;
-      padding: 8px 10px;
+      padding: 6px 8px;
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 6px;
     }
     .overview-label {
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--accent-gold);
       background: rgba(229, 169, 59, 0.15);
       border: 1px solid rgba(229, 169, 59, 0.3);
-      padding: 2px 6px;
+      padding: 2px 4px;
       border-radius: 4px;
       white-space: nowrap;
-      min-width: 62px;
+      min-width: 68px;
       text-align: center;
     }
     .overview-val {
-      font-size: 12px;
+      font-size: 14px;
       color: #e1e7f0;
       font-weight: 500;
       line-height: 1.4;
       flex: 1;
     }
 
+    /* 팝업(모달) 글자 최대화 */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -540,7 +552,7 @@
     }
 
     .modal-header {
-      padding: 14px 16px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -549,7 +561,7 @@
     }
 
     .modal-title {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--accent-gold);
     }
@@ -558,15 +570,15 @@
       background: #1b2a47;
       border: 1px solid #334e7a;
       color: #fff;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
     }
 
     .modal-body {
-      padding: 14px;
+      padding: 10px;
       overflow-y: auto;
       flex: 1;
     }
@@ -575,21 +587,21 @@
       background: #0c1628;
       border: 1px solid #24385a;
       border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
     }
     .plan-card-title {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: bold;
       color: var(--accent-gold);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       border-bottom: 1px dashed #24385a;
       padding-bottom: 6px;
     }
     .plan-text-content {
       white-space: pre-wrap;
       word-break: break-word;
-      font-size: 13px;
+      font-size: 15px;
       line-height: 1.6;
       color: #e1e7f0;
     }
@@ -604,7 +616,7 @@
       background: #0e1b33;
       border: 1px solid #24385a;
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -627,9 +639,9 @@
       background: #27ae60;
       color: #fff;
       border: none;
-      padding: 12px;
+      padding: 10px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: bold;
       cursor: pointer;
       display: flex;
@@ -686,7 +698,7 @@
             <span>진행된 안식일 활동</span>
             <span class="click-hint">목록보기 👆</span>
           </div>
-          <div class="kpi-value"><span id="kpi-act-done">0</span> <span style="font-size:12px;color:var(--text-muted);">/ <span id="kpi-act-total">52</span>회</span></div>
+          <div class="kpi-value"><span id="kpi-act-done">0</span> <span style="font-size:14px;color:var(--text-muted);">/ <span id="kpi-act-total">52</span>회</span></div>
           <div class="kpi-sub" id="kpi-act-sub">진행률 0% (터치 시 완료목록)</div>
           <div class="progress-bar-wrap"><div class="progress-bar-fill" id="kpi-act-bar" style="width: 0%;"></div></div>
         </div>
@@ -696,7 +708,7 @@
             <span>등록 대원수</span>
             <span class="click-hint">명부보기 👆</span>
           </div>
-          <div class="kpi-value"><span id="kpi-m-total">0</span> <span style="font-size:12px;color:var(--text-muted);">명</span></div>
+          <div class="kpi-value"><span id="kpi-m-total">0</span> <span style="font-size:14px;color:var(--text-muted);">명</span></div>
           <div class="kpi-sub" id="kpi-m-sub">어드 0명 / 패파 0명 (터치 시 명부)</div>
         </div>
 
@@ -705,7 +717,7 @@
             <span>기능장 취득 합계</span>
             <span class="click-hint">명부보기 👆</span>
           </div>
-          <div class="kpi-value"><span id="kpi-h-total">0</span> <span style="font-size:12px;color:var(--text-muted);">건</span></div>
+          <div class="kpi-value"><span id="kpi-h-total">0</span> <span style="font-size:14px;color:var(--text-muted);">건</span></div>
           <div class="kpi-sub">1인 평균 <span id="kpi-h-avg">0</span>개 (터치 시 전체명부)</div>
         </div>
 
@@ -714,7 +726,7 @@
             <span>예산 집행 (총 <span id="kpi-b-total">700만</span>)</span>
             <span class="click-hint">내역보기 👆</span>
           </div>
-          <div class="kpi-value"><span id="kpi-b-spent">0</span> <span style="font-size:12px;color:var(--text-muted);">원</span></div>
+          <div class="kpi-value"><span id="kpi-b-spent">0</span> <span style="font-size:14px;color:var(--text-muted);">원</span></div>
           <div class="kpi-sub" id="kpi-b-sub">잔여 0원 (0%) (터치 시 내역)</div>
           <div class="progress-bar-wrap"><div class="progress-bar-fill" id="kpi-b-bar" style="width: 0%;"></div></div>
         </div>
@@ -723,7 +735,7 @@
       <div class="card">
         <div class="card-title">
           <span>📊 2026 안식일활동 영역별 계획 및 비중</span>
-          <span style="font-size:10px; color:#8fa0be; font-weight:normal;">카드 터치 시 일정 확인 👆</span>
+          <span style="font-size:12px; color:#8fa0be; font-weight:normal;">카드 터치 시 일정 확인 👆</span>
         </div>
         <div class="field-grid">
           <div class="field-card" onclick="showFieldDetails('기능')">
@@ -768,7 +780,7 @@
       <div class="card">
         <div class="card-title">
           <span>🎖️ 기능장 전체 취득 현황</span>
-          <span style="font-size:10px; color:#8fa0be; font-weight:normal;">기능장 이름 클릭 시 취득 대원 확인 👆</span>
+          <span style="font-size:12px; color:#8fa0be; font-weight:normal;">기능장 이름 클릭 시 취득 대원 확인 👆</span>
         </div>
         <div class="table-container">
           <table>
@@ -905,7 +917,7 @@
           </div>
         </div>
 
-        <div style="font-size:13px; font-weight:700; color:var(--accent-gold); margin: 14px 0 8px;">
+        <div style="font-size:15px; font-weight:700; color:var(--accent-gold); margin: 14px 0 8px;">
           ■ 안식일 오후 표준 타임테이블 (Run-down)
         </div>
 
@@ -1083,7 +1095,6 @@
       document.getElementById('annual-schedule-tbody').innerHTML = rawAnnual.map(s => {
         const hasPlan = activityPlans[s.date] && activityPlans[s.date].length > 0;
         
-        // 🚨 클릭 이벤트용(줄바꿈 X)과 화면 출력용(줄바꿈 O) 분리!
         const jsTitle = s.title.replace(/[\n\r]/g, ' '); 
         const htmlTitle = s.title.replace(/[\n\r]/g, '<br>'); 
         
@@ -1103,7 +1114,7 @@
           <td>${s.place}</td>
           <td>${(s.budget || 0).toLocaleString()}원</td>
           <td><span class="badge ${s.status === '완료' ? 'badge-done' : 'badge-plan'}">${s.status}</span></td>
-          <td class="text-left wrap-text-full" style="color:var(--text-muted); font-size:11px;">
+          <td class="text-left wrap-text-full" style="color:var(--text-muted); font-size:13px;">
             <div>${s.note.replace(/[\n\r]/g, '<br>')}</div>
           </td>
         </tr>
@@ -1138,7 +1149,7 @@
         <tr>
           <td><span style="color:var(--accent-gold); font-weight:700;">${m.age}세</span></td>
           <td><span class="badge ${m.dept === '어드벤처러' ? 'badge-adv' : 'badge-path'}">${m.dept}</span></td>
-          <td class="sticky-col" style="font-weight:700; color:#fff;">${m.name}</td>
+          <td class="sticky-col" style="font-weight:700; color:#fff; font-size:15px;">${m.name}</td>
           <td>${m.days}일</td>
           <td style="font-weight:700; color:var(--accent-gold);">${m.rate}</td>
           <td><span class="badge badge-done">${m.hCount}개</span></td>
@@ -1162,7 +1173,6 @@
         const hasPlan = activityPlans[item.date] && activityPlans[item.date].length > 0;
         const details = monthlyDetails[item.date] || { order: '-', mat: '-', memo: '-' };
         
-        // 🚨 클릭 이벤트용(줄바꿈 X)과 화면 출력용(줄바꿈 O) 분리!
         const jsTitle = item.title.replace(/[\n\r]/g, ' '); 
         const htmlTitle = item.title.replace(/[\n\r]/g, '<br>'); 
 
@@ -1179,15 +1189,15 @@
             <div>${item.teacher}</div>
           </td>
           <td>${item.place}</td>
-          <td class="text-left wrap-text-full" style="color:#cbd5e1; font-size:11px;">
+          <td class="text-left wrap-text-full" style="color:#cbd5e1; font-size:14px;">
              <div>${details.order.replace(/[\n\r]/g, '<br>')}</div>
           </td>
-          <td class="text-left wrap-text-full" style="color:#cbd5e1; font-size:11px;">
+          <td class="text-left wrap-text-full" style="color:#cbd5e1; font-size:14px;">
              <div>${details.mat.replace(/[\n\r]/g, '<br>')}</div>
           </td>
           <td>${(item.budget || 0).toLocaleString()}원</td>
           <td><span class="badge ${item.status === '완료' ? 'badge-done' : 'badge-plan'}">${item.status}</span></td>
-          <td class="text-left wrap-text-full" style="color:var(--accent-gold); font-size:11px;">
+          <td class="text-left wrap-text-full" style="color:var(--accent-gold); font-size:14px;">
              <div>${details.memo.replace(/[\n\r]/g, '<br>')}</div>
           </td>
         </tr>
@@ -1276,10 +1286,10 @@
       if (plans.length === 0) {
         contentHtml = `
           <div style="padding: 30px 10px; text-align: center; color: var(--text-muted);">
-            <div style="font-size: 32px; margin-bottom: 10px;">📋</div>
-            <div style="font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 6px;">[${title.replace(/[\n\r]/g, ' ')}]</div>
-            <div style="font-size: 12px;">등록된 교사 활동계획서가 아직 없습니다.</div>
-            <div style="font-size: 11px; margin-top: 10px; color: var(--accent-gold);">💡 구글 시트 '활동계획서' 탭에 일자(${dateStr})와 내용을 추가하면 자동 연동됩니다.</div>
+            <div style="font-size: 36px; margin-bottom: 10px;">📋</div>
+            <div style="font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 6px;">[${title.replace(/[\n\r]/g, ' ')}]</div>
+            <div style="font-size: 14px;">등록된 교사 활동계획서가 아직 없습니다.</div>
+            <div style="font-size: 13px; margin-top: 10px; color: var(--accent-gold);">💡 구글 시트 '활동계획서' 탭에 일자(${dateStr})와 내용을 추가하면 자동 연동됩니다.</div>
           </div>
         `;
       } else {
@@ -1332,7 +1342,7 @@
       const tbody = earners.map(m => `
         <tr>
           <td><span class="badge ${m.dept === '어드벤처러' ? 'badge-adv' : 'badge-path'}">${m.dept}</span></td>
-          <td class="sticky-col" style="font-weight:700; color:#fff; font-size:13px;">${m.name}</td>
+          <td class="sticky-col" style="font-weight:700; color:#fff; font-size:15px;">${m.name}</td>
           <td><span class="badge badge-done">${m.hCount}개</span></td>
           <td><span class="badge badge-done">취득 완료</span></td>
         </tr>
@@ -1418,7 +1428,7 @@
         <tr>
           <td><span style="color:var(--accent-gold); font-weight:700;">${m.age}세</span></td>
           <td><span class="badge ${m.dept === '어드벤처러' ? 'badge-adv' : 'badge-path'}">${m.dept}</span></td>
-          <td class="sticky-col" style="font-weight:700; color:#fff; font-size:13px;">${m.name}</td>
+          <td class="sticky-col" style="font-weight:700; color:#fff; font-size:15px;">${m.name}</td>
           <td>${m.days}일</td>
           <td style="font-weight:700; color:var(--accent-gold);">${m.rate}</td>
           <td><span class="badge badge-done">${m.hCount}개 취득</span></td>
@@ -1502,8 +1512,8 @@
       let checkListHtml = members.map((m, idx) => `
         <div class="att-check-item checked" id="att-box-${idx}" onclick="toggleAttCheck(${idx})">
           <div style="text-align:left;">
-            <div style="font-size:11px; color:var(--text-muted);">${m.dept}</div>
-            <div style="font-size:13px; font-weight:bold; color:#fff;">${m.name}</div>
+            <div style="font-size:13px; color:var(--text-muted);">${m.dept}</div>
+            <div style="font-size:15px; font-weight:bold; color:#fff;">${m.name}</div>
           </div>
           <input type="checkbox" id="att-input-${idx}" data-name="${m.name}" checked onclick="event.stopPropagation(); updateAttBoxStyle(${idx});">
         </div>
@@ -1512,8 +1522,8 @@
       const customHtml = `
         <div>
           <div style="margin-bottom: 12px; display:flex; gap:8px; align-items:center;">
-            <label style="font-size:12px; color:var(--accent-gold); font-weight:bold; white-space:nowrap;">출석 주차:</label>
-            <select id="att-week-select" onchange="updateModalCheckboxes()" style="background:#0e1b33; color:#fff; border:1px solid #24385a; padding:6px 10px; border-radius:6px; flex:1; font-size:12px;">
+            <label style="font-size:14px; color:var(--accent-gold); font-weight:bold; white-space:nowrap;">출석 주차:</label>
+            <select id="att-week-select" onchange="updateModalCheckboxes()" style="background:#0e1b33; color:#fff; border:1px solid #24385a; padding:4px 6px; border-radius:6px; flex:1; font-size:14px;">
               ${optionsHtml}
             </select>
             <button class="filter-btn" onclick="toggleAllAttendance(true)">전체출석</button>
@@ -2003,9 +2013,7 @@
 
                 const quarterVal = r[qCol] && r[qCol].v ? String(r[qCol].v).trim() : "";
                 const typeVal = r[typeCol] && r[typeCol].v ? String(r[typeCol].v).trim() : "";
-                
-                // 🚨 줄바꿈 파괴 로직 삭제! 원본 내용 그대로 추출 (단, 팝업 오류 방지용 전각 변환만 유지)
-                const titleVal = r[titleCol] && r[titleCol].v ? String(r[titleCol].v).trim().replace(/'/g, '`').replace(/"/g, '＂') : "";
+                const titleVal = r[titleCol] && r[titleCol].v ? String(r[titleCol].v).trim().replace(/[\n\r]/g, ' ').replace(/'/g, '`').replace(/"/g, '＂') : "";
                 const fieldVal = typeVal; 
                 const teacherVal = r[teacherCol] && r[teacherCol].v ? String(r[teacherCol].v).trim().replace(/[\n\r]/g, ' ').replace(/'/g, '`').replace(/"/g, '＂') : "";
                 const placeVal = r[placeCol] && r[placeCol].v ? String(r[placeCol].v).trim().replace(/[\n\r]/g, ' ').replace(/'/g, '`').replace(/"/g, '＂') : "소예배실";
@@ -2016,7 +2024,7 @@
                 if(r[stCol] && r[stCol].v) {
                      statusVal = String(r[stCol].v).trim().replace(/[\n\r]/g, '');
                 }
-                const noteVal = r[ntCol] && r[ntCol].v ? String(r[ntCol].v).trim().replace(/'/g, '`').replace(/"/g, '＂') : "";
+                const noteVal = r[ntCol] && r[ntCol].v ? String(r[ntCol].v).trim().replace(/[\n\r]/g, ' ').replace(/'/g, '`').replace(/"/g, '＂') : "";
 
                 loadedAnnual.push({
                   no: noVal, date: dateVal,
