@@ -714,7 +714,7 @@
 
         <div class="kpi-card" onclick="showHonorsSummaryModal()">
           <div class="kpi-label">
-            <span>기능장 취득 합계</span>
+            <span>기능장 취득 합계 <span id="kpi-h-label" style="font-size:12px;color:var(--text-muted);">(전체 누적)</span></span>
             <span class="click-hint">명부보기 👆</span>
           </div>
           <div class="kpi-value"><span id="kpi-h-total">0</span> <span style="font-size:14px;color:var(--text-muted);">건</span></div>
@@ -779,9 +779,10 @@
 
       <div class="card">
         <div class="card-title">
-          <span>🎖️ 기능장 전체 취득 현황</span>
+          <span>🎖️ 기능장 <span id="honor-card-label">전체 누적</span> 취득 현황</span>
           <span style="font-size:12px; color:#8fa0be; font-weight:normal;">기능장 이름 클릭 시 취득 대원 확인 👆</span>
         </div>
+        <div class="filter-bar" id="honor-year-buttons"></div>
         <div class="table-container">
           <table>
             <thead>
@@ -1039,10 +1040,75 @@
       setStat('special', counts.special);
     }
 
+    // ===== 기능장 연도별 보기 =====
+    // 머리글 날짜에 연도가 있으면 그 해로, "(03.12)"처럼 연도가 없으면 2026년 기능장으로 봐요.
+    const DEFAULT_HONOR_YEAR = 2026;
+    let honorYear = 'all';
+
+    function detectHonorYear(name) {
+      const s = String(name || '');
+      let m = s.match(/\((\d{4})\.\d{1,2}\.\d{1,2}\)\s*$/);
+      if (m) return parseInt(m[1]);
+      m = s.match(/\((\d{2})\.\d{1,2}\.\d{1,2}\)\s*$/);
+      if (m) return 2000 + parseInt(m[1]);
+      m = s.match(/(?:^|\D)(20\d{2})(?:\D|$)/);
+      if (m) return parseInt(m[1]);
+      return DEFAULT_HONOR_YEAR;
+    }
+    function honorYearOf(h) { return h.year || detectHonorYear(h.name); }
+    function visibleHonorIdx() {
+      return honorStats.map((h, i) => i).filter(i => honorYear === 'all' || honorYearOf(honorStats[i]) === honorYear);
+    }
+    function memberHonorCount(m) {
+      return visibleHonorIdx().reduce((sum, i) => sum + (m.honors && m.honors[i] === 1 ? 1 : 0), 0);
+    }
+    function honorViewLabel() { return honorYear === 'all' ? '전체 누적' : `${honorYear}년`; }
+    function setHonorYear(y) { honorYear = y; renderHonorViews(); }
+
+    function renderHonorYearButtons() {
+      const box = document.getElementById('honor-year-buttons');
+      if (!box) return;
+      const years = new Set(honorStats.map(h => honorYearOf(h)));
+      years.add(new Date().getFullYear());
+      const list = ['all', ...Array.from(years).sort((a, b) => a - b)];
+      box.innerHTML = list.map(y => {
+        const label = y === 'all' ? '전체 누적' : `${y}년`;
+        const arg = y === 'all' ? "'all'" : y;
+        return `<button class="filter-btn ${honorYear === y ? 'active' : ''}" onclick="setHonorYear(${arg})">${label}</button>`;
+      }).join('');
+    }
+
+    function renderHonorViews() {
+      const idxs = visibleHonorIdx();
+      const totalH = members.reduce((sum, m) => sum + memberHonorCount(m), 0);
+      document.getElementById('kpi-h-total').innerText = totalH;
+      document.getElementById('kpi-h-avg').innerText = members.length > 0 ? (totalH / members.length).toFixed(1) : 0;
+      const kpiLabel = document.getElementById('kpi-h-label');
+      if (kpiLabel) kpiLabel.innerText = `(${honorViewLabel()})`;
+      const cardLabel = document.getElementById('honor-card-label');
+      if (cardLabel) cardLabel.innerText = honorViewLabel();
+      renderHonorYearButtons();
+
+      const rows = idxs.map((i, n) => {
+        const h = honorStats[i];
+        const safeName = h.name.replace(/[\n\r]/g, ' ').replace(/['"]/g, '');
+        return `
+        <tr class="clickable-row" onclick="showHonorMembers(${i}, '${safeName}')">
+          <td>${n+1}</td>
+          <td class="sticky-col text-left" style="font-weight:700; color:var(--accent-gold); text-decoration: underline;">${h.name.replace(/[\n\r]/g, ' ')} 👆</td>
+          <td><span class="badge badge-done">${h.count}명</span></td>
+          <td>${h.rate}</td>
+        </tr>
+      `});
+      document.getElementById('honor-summary-tbody').innerHTML = rows.length > 0 ? rows.join('') :
+        `<tr><td colspan="4" style="color:var(--text-muted);">${honorViewLabel()} 기능장이 아직 없어요. 기능장_취득현황 탭에 이 해의 열을 넣으면 여기 보여요.</td></tr>`;
+
+      renderFullMembersTable();
+    }
+
     function renderUI() {
       const advCount = members.filter(m => m.dept === '어드벤처러').length;
       const pathCount = members.filter(m => m.dept === '패스파인더').length;
-      const totalH = members.reduce((sum, m) => sum + (m.hCount || 0), 0);
 
       const doneActivities = rawAnnual.filter(s => s.status === '완료').length;
       const totalActivities = rawAnnual.length || 52;
@@ -1060,24 +1126,13 @@
 
       document.getElementById('kpi-m-total').innerText = members.length;
       document.getElementById('kpi-m-sub').innerText = `어드 ${advCount}명 / 패파 ${pathCount}명 (터치 시 명부)`;
-      document.getElementById('kpi-h-total').innerText = totalH;
-      document.getElementById('kpi-h-avg').innerText = members.length > 0 ? (totalH / members.length).toFixed(1) : 0;
 
       document.getElementById('kpi-b-total').innerText = `${Math.floor(totalBudget / 10000).toLocaleString()}만`;
       document.getElementById('kpi-b-spent').innerText = spentBudget.toLocaleString();
       document.getElementById('kpi-b-sub').innerText = `잔여 ${remBudget.toLocaleString()}원 (${budgetRate}%) (터치 시 내역)`;
       document.getElementById('kpi-b-bar').style.width = `${budgetRate}%`;
 
-      document.getElementById('honor-summary-tbody').innerHTML = honorStats.map((h, i) => {
-        const safeName = h.name.replace(/[\n\r]/g, ' ').replace(/['"]/g, '');
-        return `
-        <tr class="clickable-row" onclick="showHonorMembers(${h.id}, '${safeName}')">
-          <td>${i+1}</td>
-          <td class="sticky-col text-left" style="font-weight:700; color:var(--accent-gold); text-decoration: underline;">${h.name.replace(/[\n\r]/g, ' ')} 👆</td>
-          <td><span class="badge badge-done">${h.count}명</span></td>
-          <td>${h.rate}</td>
-        </tr>
-      `}).join('');
+      renderHonorViews();
 
       const monthBtnBox = document.getElementById('month-buttons');
       monthBtnBox.innerHTML = '';
@@ -1120,7 +1175,6 @@
         </tr>
       `}).join('');
 
-      renderFullMembersTable();
       renderRundownOverview();
     }
 
@@ -1136,7 +1190,7 @@
           <th>출석</th>
           <th>출석률</th>
           <th>합계</th>
-          ${honorStats.map(h => `
+          ${visibleHonorIdx().map(i => honorStats[i]).map(h => `
             <th>
               <div class="honor-th-title">${h.title.replace(/[\n\r]/g, ' ')}</div>
               <div class="honor-th-date">${h.date.replace(/[\n\r]/g, ' ')}</div>
@@ -1152,8 +1206,8 @@
           <td class="sticky-col" style="font-weight:700; color:#fff; font-size:15px;">${m.name}</td>
           <td>${m.days}일</td>
           <td style="font-weight:700; color:var(--accent-gold);">${m.rate}</td>
-          <td><span class="badge badge-done">${m.hCount}개</span></td>
-          ${honorStats.map((h, i) => {
+          <td><span class="badge badge-done">${memberHonorCount(m)}개</span></td>
+          ${visibleHonorIdx().map(i => {
             const isEarned = m.honors && m.honors[i] === 1;
             return `<td><span class="${isEarned ? 'badge-honor' : 'badge-none'}">${isEarned ? '취득' : '-'}</span></td>`;
           }).join('')}
@@ -1334,7 +1388,7 @@
         <tr>
           <th>소속</th>
           <th class="sticky-col">취득 대원 이름</th>
-          <th>전체 기능장 취득</th>
+          <th>${honorViewLabel()} 기능장 취득</th>
           <th>상태</th>
         </tr>
       `;
@@ -1343,7 +1397,7 @@
         <tr>
           <td><span class="badge ${m.dept === '어드벤처러' ? 'badge-adv' : 'badge-path'}">${m.dept}</span></td>
           <td class="sticky-col" style="font-weight:700; color:#fff; font-size:15px;">${m.name}</td>
-          <td><span class="badge badge-done">${m.hCount}개</span></td>
+          <td><span class="badge badge-done">${memberHonorCount(m)}개</span></td>
           <td><span class="badge badge-done">취득 완료</span></td>
         </tr>
       `).join('');
@@ -1357,7 +1411,7 @@
           <th>소속</th>
           <th class="sticky-col">이름</th>
           <th>합계</th>
-          ${honorStats.map(h => `
+          ${visibleHonorIdx().map(i => honorStats[i]).map(h => `
             <th>
               <div class="honor-th-title">${h.title.replace(/[\n\r]/g, ' ')}</div>
               <div class="honor-th-date">${h.date.replace(/[\n\r]/g, ' ')}</div>
@@ -1370,15 +1424,15 @@
         <tr>
           <td><span class="badge ${m.dept === '어드벤처러' ? 'badge-adv' : 'badge-path'}">${m.dept}</span></td>
           <td class="sticky-col" style="font-weight:700; color:#fff;">${m.name}</td>
-          <td><span class="badge badge-done">${m.hCount}개</span></td>
-          ${honorStats.map((h, i) => {
+          <td><span class="badge badge-done">${memberHonorCount(m)}개</span></td>
+          ${visibleHonorIdx().map(i => {
             const isEarned = m.honors && m.honors[i] === 1;
             return `<td><span class="${isEarned ? 'badge-honor' : 'badge-none'}">${isEarned ? '취득' : '-'}</span></td>`;
           }).join('')}
         </tr>
       `).join('');
 
-      openModal("👥 대원 기능장 전체 취득 명부", thead, tbody);
+      openModal(`👥 대원 기능장 취득 명부 (${honorViewLabel()})`, thead, tbody);
     }
 
     function showCompletedActivities() {
@@ -1830,13 +1884,14 @@
                   const checkName = fullName.replace(/\s/g, '');
                   if (!checkName || checkName === '합계' || checkName.includes('취득률') || checkName.includes('구분') || checkName.includes('취득합계')) continue;
 
-                  const mMatch = fullName.match(/^(.*?)\s*(\(\d+\.\d+\))$/);
+                  const mMatch = fullName.match(/^(.*?)\s*(\((?:\d{2,4}\.)?\d+\.\d+\))$/);
                   dynamicHonors.push({
                     colIdx: c,
                     id: dynamicHonors.length,
                     name: fullName,
                     title: mMatch ? mMatch[1] : fullName,
                     date: mMatch ? mMatch[2] : "",
+                    year: detectHonorYear(fullName),
                     count: 0,
                     rate: "0%"
                   });
@@ -1870,13 +1925,14 @@
                     const checkName = fullName.replace(/\s/g, '');
                     if (!checkName || checkName === '합계' || checkName.includes('취득률') || checkName.includes('구분') || checkName.includes('취득합계')) continue;
 
-                    const mMatch = fullName.match(/^(.*?)\s*(\(\d+\.\d+\))$/);
+                    const mMatch = fullName.match(/^(.*?)\s*(\((?:\d{2,4}\.)?\d+\.\d+\))$/);
                     dynamicHonors.push({
                       colIdx: c,
                       id: dynamicHonors.length,
                       name: fullName,
                       title: mMatch ? mMatch[1] : fullName,
                       date: mMatch ? mMatch[2] : "",
+                      year: detectHonorYear(fullName),
                       count: 0,
                       rate: "0%"
                     });
@@ -2234,7 +2290,7 @@
     }
 
     function filterSchedule(category) {
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.parentElement.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
       event.target.classList.add('active');
 
       const rows = document.querySelectorAll('.sched-row');
