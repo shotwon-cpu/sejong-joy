@@ -17,7 +17,7 @@
       --accent-teal: #16a085;
       --accent-red: #e74c3c;
       --text-white: #ffffff;
-      --text-muted: #8fa0be;
+      --text-muted: #b3c1da;
       --border-color: #24385a;
       --row-even: #13223f;
       --row-odd: #0e192f;
@@ -405,7 +405,7 @@
     }
     .honor-th-date {
       font-size: 12px;
-      color: #8fa0be;
+      color: var(--text-muted);
       margin-top: 2px;
       font-weight: normal;
     }
@@ -479,7 +479,7 @@
 
     .field-name { font-size: 14px; color: #cbd5e1; font-weight: 600; text-align: left; }
     .field-stat { font-size: 16px; font-weight: bold; color: var(--accent-gold); margin: 2px 0; text-align: left; }
-    .field-click-tip { font-size: 11px; color: #8fa0be; margin-top: 2px; text-align: right; }
+    .field-click-tip { font-size: 11px; color: var(--text-muted); margin-top: 2px; text-align: right; }
 
     .overview-grid {
       display: grid;
@@ -659,6 +659,40 @@
       from { transform: scale(0.95); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
+    /* ===== 가독성 개선 (2027-01) ===== */
+    .logo-text p { font-size: 13px; }
+    .sync-btn { font-size: 14px; padding: 5px 10px; }
+    .kpi-label { font-size: 14px; }
+    .kpi-value { font-size: 26px; }
+    .kpi-sub { font-size: 13px; }
+    .click-hint { font-size: 12px; }
+    table { font-size: 15px; }
+    th { font-size: 14px; padding: 8px 6px; }
+    td { padding: 8px 6px; }
+    .badge { font-size: 13px; padding: 3px 7px; }
+    .badge-doc { font-size: 12px; padding: 2px 5px; }
+    .badge-none { color: #7d8fae; }
+    .honor-th-title { font-size: 14px; }
+    .honor-th-date { font-size: 13px; }
+    .field-name { font-size: 15px; }
+    .field-click-tip { font-size: 12px; }
+    .filter-btn { font-size: 14px; padding: 5px 10px; }
+    .badge-status-done { background: rgba(39, 174, 96, 0.3); color: #43e586; border: 1px solid #2ecc71; }
+    .badge-status-plan { background: rgba(179, 193, 218, 0.12); color: #d3dcec; border: 1px solid #5b6f93; }
+    .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
+    .plan-full-title { font-size: 16px; font-weight: 700; color: #fff; line-height: 1.5; padding: 4px 2px 12px; border-bottom: 1px solid var(--border-color); margin-bottom: 10px; }
+    .load-status { font-size: 13px; padding: 6px 10px; margin-top: 6px; border-radius: 6px; background: rgba(229, 169, 59, 0.12); color: var(--accent-gold); transition: opacity 0.4s ease; }
+    .load-status.fresh { background: rgba(39, 174, 96, 0.15); color: #43e586; }
+    .load-status.failed { background: rgba(231, 76, 60, 0.15); color: #ff8a7a; }
+    .load-status.hidden { display: none; }
+    .this-week-card { cursor: pointer; border: 1px solid var(--accent-gold); margin-bottom: 10px; }
+    .tw-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .tw-when { font-size: 15px; font-weight: 800; color: var(--accent-gold); }
+    .tw-title { font-size: 18px; font-weight: 800; color: #fff; line-height: 1.45; margin-bottom: 10px; }
+    .tw-row { display: flex; gap: 10px; font-size: 15px; line-height: 1.5; padding: 3px 0; }
+    .tw-label { flex: 0 0 70px; color: var(--text-muted); }
+    .tw-val { color: #e9eef6; }
+    .tw-foot { font-size: 13px; color: var(--text-muted); margin-top: 8px; text-align: right; }
   </style>
 </head>
 <body>
@@ -681,6 +715,7 @@
         <span class="sync-icon">🔄</span> 동기화
       </button>
     </div>
+    <div id="load-status" class="load-status loading">⏳ 구글 시트에서 불러오는 중이에요...</div>
     <nav class="nav-tabs">
       <button class="nav-tab active" onclick="openTab('tab-dash')">📊 운영 현황</button>
       <button class="nav-tab" onclick="openTab('tab-monthly')">📅 월간 계획</button>
@@ -692,13 +727,14 @@
 
   <main>
     <div id="tab-dash" class="tab-content active">
+      <div id="this-week-card" class="card this-week-card" style="display:none;"></div>
       <div class="kpi-grid">
         <div class="kpi-card green" onclick="showCompletedActivities()">
           <div class="kpi-label">
             <span>진행된 안식일 활동</span>
             <span class="click-hint">목록보기 👆</span>
           </div>
-          <div class="kpi-value"><span id="kpi-act-done">0</span> <span style="font-size:14px;color:var(--text-muted);">/ <span id="kpi-act-total">52</span>회</span></div>
+          <div class="kpi-value"><span id="kpi-act-done">-</span> <span style="font-size:14px;color:var(--text-muted);">/ <span id="kpi-act-total">52</span>회</span></div>
           <div class="kpi-sub" id="kpi-act-sub">진행률 0% (터치 시 완료목록)</div>
           <div class="progress-bar-wrap"><div class="progress-bar-fill" id="kpi-act-bar" style="width: 0%;"></div></div>
         </div>
@@ -708,7 +744,7 @@
             <span>등록 대원수</span>
             <span class="click-hint">명부보기 👆</span>
           </div>
-          <div class="kpi-value"><span id="kpi-m-total">0</span> <span style="font-size:14px;color:var(--text-muted);">명</span></div>
+          <div class="kpi-value"><span id="kpi-m-total">-</span> <span style="font-size:14px;color:var(--text-muted);">명</span></div>
           <div class="kpi-sub" id="kpi-m-sub">어드 0명 / 패파 0명 (터치 시 명부)</div>
         </div>
 
@@ -717,8 +753,8 @@
             <span>기능장 취득 합계 <span id="kpi-h-label" style="font-size:12px;color:var(--text-muted);">(전체 누적)</span></span>
             <span class="click-hint">명부보기 👆</span>
           </div>
-          <div class="kpi-value"><span id="kpi-h-total">0</span> <span style="font-size:14px;color:var(--text-muted);">건</span></div>
-          <div class="kpi-sub">1인 평균 <span id="kpi-h-avg">0</span>개 (터치 시 전체명부)</div>
+          <div class="kpi-value"><span id="kpi-h-total">-</span> <span style="font-size:14px;color:var(--text-muted);">건</span></div>
+          <div class="kpi-sub">1인 평균 <span id="kpi-h-avg">-</span>개 (터치 시 전체명부)</div>
         </div>
 
         <div class="kpi-card red" onclick="showBudgetDetailModal()">
@@ -735,7 +771,7 @@
       <div class="card">
         <div class="card-title">
           <span>📊 2027 안식일활동 영역별 계획 및 비중</span>
-          <span style="font-size:12px; color:#8fa0be; font-weight:normal;">카드 터치 시 일정 확인 👆</span>
+          <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">카드 터치 시 일정 확인 👆</span>
         </div>
         <div class="field-grid">
           <div class="field-card" onclick="showFieldDetails('기능')">
@@ -780,7 +816,7 @@
       <div class="card">
         <div class="card-title">
           <span>🎖️ 기능장 <span id="honor-card-label">전체 누적</span> 취득 현황</span>
-          <span style="font-size:12px; color:#8fa0be; font-weight:normal;">기능장 이름 클릭 시 취득 대원 확인 👆</span>
+          <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">기능장 이름 클릭 시 취득 대원 확인 👆</span>
         </div>
         <div class="filter-bar" id="honor-year-buttons"></div>
         <div class="table-container">
@@ -975,6 +1011,63 @@
 
     let activeMonth = new Date().getMonth() + 1;
     let selectedRundownDate = ""; 
+    let rundownHtml = "";
+    let dataShownOnce = false;
+    const SHEET_NAMES = ["세종_JOY", "대원출석_현황", "기능장_취득현황", "연간_토요일_일정계획", "월간_상세계획표", "활동계획서", "토요일_주간세부계획서"];
+    const CACHE_KEY = "sejongJoyCache_v1";
+    let cacheSavedAt = 0;
+
+    function saveCache() {
+      try {
+        cacheSavedAt = Date.now();
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          savedAt: cacheSavedAt, sheetId: GOOGLE_SHEET_ID,
+          members, honorStats, rawAnnual, rawMonthly, activityPlans, monthlyDetails, totalAnnualBudget, rundownHtml
+        }));
+      } catch (e) { console.log("저장 실패:", e); }
+    }
+
+    function loadCache() {
+      try {
+        const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (!c || c.sheetId !== GOOGLE_SHEET_ID) return false;
+        members = c.members || []; honorStats = c.honorStats || []; rawAnnual = c.rawAnnual || [];
+        rawMonthly = c.rawMonthly || []; activityPlans = c.activityPlans || {}; monthlyDetails = c.monthlyDetails || {};
+        if (c.totalAnnualBudget) totalAnnualBudget = c.totalAnnualBudget;
+        rundownHtml = c.rundownHtml || "";
+        cacheSavedAt = c.savedAt || 0;
+        if (rundownHtml) { const t = document.getElementById('rundown-tbody'); if (t) t.innerHTML = rundownHtml; }
+        if (!selectedRundownDate && rawAnnual.length > 0) {
+          const todayStr = localDateStr(new Date());
+          const upcoming = rawAnnual.find(s => s.date >= todayStr);
+          selectedRundownDate = upcoming ? upcoming.date : rawAnnual[rawAnnual.length - 1].date;
+        }
+        return rawAnnual.length > 0 || members.length > 0;
+      } catch (e) { return false; }
+    }
+
+    function localDateStr(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function timeLabel(ms) {
+      const d = new Date(ms);
+      return `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    let loadStatusTimer = null;
+    function setLoadStatus(state) {
+      const el = document.getElementById('load-status');
+      if (!el) return;
+      clearTimeout(loadStatusTimer);
+      el.className = 'load-status ' + state;
+      if (state === 'loading') el.innerText = '⏳ 구글 시트에서 불러오는 중이에요...';
+      else if (state === 'refreshing') el.innerText = cacheSavedAt ? `🕘 ${timeLabel(cacheSavedAt)}에 저장된 내용을 먼저 보여 주고 있어요 · 새로 고치는 중...` : '🔄 새로 고치는 중...';
+      else if (state === 'fresh') {
+        el.innerText = `✅ 최신 내용이에요 (${timeLabel(Date.now())})`;
+        loadStatusTimer = setTimeout(() => { el.className = 'load-status hidden'; }, 3000);
+      }
+      else if (state === 'failed') el.innerText = cacheSavedAt ? `⚠️ 시트를 불러오지 못해 ${timeLabel(cacheSavedAt)} 저장본을 보여 주고 있어요. 🔄 동기화를 눌러 다시 시도해 주세요.` : '⚠️ 시트를 불러오지 못했어요. 🔄 동기화를 눌러 다시 시도해 주세요.';
+    }
 
     function formatWeekLabel(weekStr) {
       const match = weekStr.match(/(\d+)주/);
@@ -1106,6 +1199,36 @@
       renderFullMembersTable();
     }
 
+    function renderThisWeekCard() {
+      const box = document.getElementById('this-week-card');
+      if (!box) return;
+      const todayStr = localDateStr(new Date());
+      const idx = rawAnnual.findIndex(s => s.date >= todayStr);
+      if (idx === -1) { box.style.display = 'none'; return; }
+      const s = rawAnnual[idx];
+      const d = monthlyDetails[s.date] || {};
+      const mat = d.mat && d.mat !== '-' ? d.mat : (s.note || '');
+      const diffDays = Math.round((new Date(s.date + 'T00:00:00') - new Date(todayStr + 'T00:00:00')) / 86400000);
+      const when = diffDays === 0 ? '오늘' : (diffDays <= 7 ? '이번 주 토요일' : '다음 활동');
+      const dt = new Date(s.date + 'T00:00:00');
+      const dateLabel = isNaN(dt) ? s.date : `${dt.getMonth() + 1}월 ${dt.getDate()}일`;
+      const hasPlan = activityPlans[s.date] && activityPlans[s.date].length > 0;
+      const line = (label, val) => val ? `<div class="tw-row"><span class="tw-label">${label}</span><span class="tw-val">${String(val).replace(/[\n\r]/g, '<br>')}</span></div>` : '';
+      box.innerHTML = `
+        <div class="tw-head">
+          <span class="tw-when">📌 ${when} · ${dateLabel}</span>
+          <span class="badge badge-plan">${formatCategoryShort(s.type)}</span>
+        </div>
+        <div class="tw-title">${s.title.replace(/[\n\r]/g, '<br>')}</div>
+        ${line('담당 교사', s.teacher)}
+        ${line('장소', s.place)}
+        ${line('준비물', mat)}
+        <div class="tw-foot">${hasPlan ? '📄 활동계획서 있음 · ' : ''}눌러서 자세히 보기 👆</div>
+      `;
+      box.onclick = () => showActivityPlanModal(s.date, s.title.replace(/[\n\r]/g, ' '), s.teacher, s.place);
+      box.style.display = '';
+    }
+
     function renderUI() {
       const advCount = members.filter(m => m.dept === '어드벤처러').length;
       const pathCount = members.filter(m => m.dept === '패스파인더').length;
@@ -1133,6 +1256,7 @@
       document.getElementById('kpi-b-bar').style.width = `${budgetRate}%`;
 
       renderHonorViews();
+      renderThisWeekCard();
 
       const monthBtnBox = document.getElementById('month-buttons');
       monthBtnBox.innerHTML = '';
@@ -1160,7 +1284,7 @@
           <td>${s.q}</td>
           <td><span class="badge badge-plan">${formatCategoryShort(s.type)}</span></td>
           <td class="text-left wrap-text-full">
-            <div style="font-weight:600; color:#fff;">${htmlTitle}</div>
+            <div class="clamp-2" style="font-weight:600; color:#fff;">${htmlTitle}</div>
             ${hasPlan ? '<div style="margin-top: 5px;"><span class="badge-doc">📄 계획서</span></div>' : ''}
           </td>
           <td style="white-space: normal; word-break: keep-all; min-width: 60px; line-height: 1.3;">
@@ -1168,7 +1292,7 @@
           </td>
           <td>${s.place}</td>
           <td>${(s.budget || 0).toLocaleString()}원</td>
-          <td><span class="badge ${s.status === '완료' ? 'badge-done' : 'badge-plan'}">${s.status}</span></td>
+          <td><span class="badge ${s.status === '완료' ? 'badge-status-done' : 'badge-status-plan'}">${s.status}</span></td>
           <td class="text-left wrap-text-full" style="color:var(--text-muted); font-size:13px;">
             <div>${s.note.replace(/[\n\r]/g, '<br>')}</div>
           </td>
@@ -1236,7 +1360,7 @@
           <td class="sticky-col"><strong>${formatDateShort(item.date)}</strong></td>
           <td><span class="badge badge-done">${formatCategoryShort(item.type)}</span></td>
           <td class="text-left wrap-text-full">
-            <div style="font-weight:600; color:#fff;">${htmlTitle}</div>
+            <div class="clamp-2" style="font-weight:600; color:#fff;">${htmlTitle}</div>
             ${hasPlan ? '<div style="margin-top: 5px;"><span class="badge-doc">📄 계획서</span></div>' : ''}
           </td>
           <td style="white-space: normal; word-break: keep-all; min-width: 60px; line-height: 1.3;">
@@ -1250,7 +1374,7 @@
              <div>${details.mat.replace(/[\n\r]/g, '<br>')}</div>
           </td>
           <td>${(item.budget || 0).toLocaleString()}원</td>
-          <td><span class="badge ${item.status === '완료' ? 'badge-done' : 'badge-plan'}">${item.status}</span></td>
+          <td><span class="badge ${item.status === '완료' ? 'badge-status-done' : 'badge-status-plan'}">${item.status}</span></td>
           <td class="text-left wrap-text-full" style="color:var(--accent-gold); font-size:14px;">
              <div>${details.memo.replace(/[\n\r]/g, '<br>')}</div>
           </td>
@@ -1357,7 +1481,8 @@
         `}).join('');
       }
 
-      openCustomModal(`📝 활동계획서 - ${dateStr} [${teacher}]`, contentHtml);
+      const fullTitleHtml = `<div class="plan-full-title">${String(title)}${place ? ` <span style="color:var(--text-muted); font-weight:normal;">· ${place}</span>` : ''}</div>`;
+      openCustomModal(`📝 활동계획서 - ${dateStr} [${teacher}]`, fullTitleHtml + contentHtml);
     }
 
     function showBudgetDetailModal() {
@@ -1375,7 +1500,7 @@
           <td class="sticky-col"><strong>${formatDateShort(s.date)}</strong></td>
           <td class="text-left truncate-text" style="font-weight:600; color:#fff;" title="${s.title.replace(/[\n\r]/g, ' ')}">${s.title.replace(/[\n\r]/g, ' ')}</td>
           <td style="color:var(--accent-gold); font-weight:bold;">${(s.budget || 0).toLocaleString()}원</td>
-          <td><span class="badge ${s.status === '완료' ? 'badge-done' : 'badge-plan'}">${s.status}</span></td>
+          <td><span class="badge ${s.status === '완료' ? 'badge-status-done' : 'badge-status-plan'}">${s.status}</span></td>
         </tr>
       `).join('');
 
@@ -1524,7 +1649,7 @@
           </td>
           <td>${item.teacher}</td>
           <td>${item.place}</td>
-          <td><span class="badge ${item.status === '완료' ? 'badge-done' : 'badge-plan'}">${item.status}</span></td>
+          <td><span class="badge ${item.status === '완료' ? 'badge-status-done' : 'badge-status-plan'}">${item.status}</span></td>
         </tr>
       `).join('');
 
@@ -1663,29 +1788,35 @@
     async function fetchLiveSheetData(isUserClick = false) {
       const syncBtn = document.getElementById('btn-sync');
       if (syncBtn) syncBtn.classList.add('spinning');
+      setLoadStatus(dataShownOnce ? 'refreshing' : 'loading');
+      let anySheetOk = false;
       const cacheBuster = `&_=${Date.now()}`;
 
       try {
-        if (APPS_SCRIPT_URL.startsWith("http")) {
-          try {
-            const appRes = await fetch(APPS_SCRIPT_URL);
-            const appData = await appRes.json();
-            if (appData.members && appData.members.length > 0) {
-              members = appData.members;
-            }
-            if (appData.honors && appData.honors.length > 0) {
-              honorStats = appData.honors;
-            }
-          } catch(appErr) {
-            console.log("웹앱 연동 오류:", appErr);
-          }
-        }
+        // 시트 7개를 한꺼번에 요청해요 (하나씩 기다리지 않음)
+        const sheetUrl = (name) => `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(name)}&tqx=out:json${cacheBuster}`;
+        const sheetText = {};
+        SHEET_NAMES.forEach(name => {
+          const req = fetch(sheetUrl(name)).then(res => {
+            if (!res.ok) throw new Error(`${name} ${res.status}`);
+            return res.text();
+          });
+          req.catch(() => {});
+          sheetText[name] = req;
+        });
+        // Apps Script 웹앱은 느려서, 시트에서 명단·기능장을 못 읽었을 때만 불러요
+        let appDataPromise = null;
+        const getAppData = () => {
+          if (!APPS_SCRIPT_URL.startsWith("http")) return Promise.resolve({});
+          if (!appDataPromise) appDataPromise = fetch(APPS_SCRIPT_URL).then(res => res.json());
+          return appDataPromise;
+        };
 
         try {
           const joySheetName = encodeURIComponent("세종_JOY");
           const joyUrl = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?sheet=${joySheetName}&tqx=out:json${cacheBuster}`;
-          const joyRes = await fetch(joyUrl);
-          const joyText = await joyRes.text();
+          const joyText = await sheetText["세종_JOY"];
+          anySheetOk = true;
           const joyJson = JSON.parse(joyText.substr(47).slice(0, -2));
 
           if (joyJson && joyJson.table && joyJson.table.rows) {
@@ -1724,8 +1855,8 @@
         try {
           const attSheetName = encodeURIComponent("대원출석_현황");
           const attUrl = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?sheet=${attSheetName}&tqx=out:json${cacheBuster}`;
-          const attRes = await fetch(attUrl);
-          const attText = await attRes.text();
+          const attText = await sheetText["대원출석_현황"];
+          anySheetOk = true;
           const attJson = JSON.parse(attText.substr(47).slice(0, -2));
 
           let updatedMembers = [];
@@ -1840,8 +1971,8 @@
                 age: ageVal > 0 ? ageVal : (fallback ? fallback.age : 9),
                 dept: deptVal,
                 name: rawName,
-                days: parsedDays > 0 ? parsedDays : (fallback ? fallback.days : 30),
-                rate: parsedRate ? parsedRate : (fallback ? fallback.rate : "88.6%"),
+                days: parsedDays,
+                rate: parsedRate || "0.0%",
                 hCount: fallback ? fallback.hCount : 0,
                 honors: fallback ? fallback.honors : [],
                 attHistory: attHistory 
@@ -1851,11 +1982,18 @@
           if(updatedMembers.length > 0) members = updatedMembers;
         } catch(e) { console.log("대원 출석 연동 오류:", e); }
 
+        if (members.length === 0) {
+          try {
+            const appData = await getAppData();
+            if (appData.members && appData.members.length > 0) members = appData.members;
+          } catch (appErr) { console.log("웹앱 연동 오류:", appErr); }
+        }
+
         try {
           const honorSheetName = encodeURIComponent("기능장_취득현황");
           const honorUrl = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?sheet=${honorSheetName}&tqx=out:json${cacheBuster}`;
-          const honorRes = await fetch(honorUrl);
-          const honorText = await honorRes.text();
+          const honorText = await sheetText["기능장_취득현황"];
+          anySheetOk = true;
           const honorJson = JSON.parse(honorText.substr(47).slice(0, -2));
 
           if (honorJson && honorJson.table) {
@@ -1979,11 +2117,18 @@
           }
         } catch (he) { console.log("기능장 동적 파싱 실패:", he); }
 
+        if (honorStats.length === 0) {
+          try {
+            const appData = await getAppData();
+            if (appData.honors && appData.honors.length > 0) honorStats = appData.honors;
+          } catch (appErr) { console.log("웹앱 연동 오류:", appErr); }
+        }
+
         try {
           const annualSheetName = encodeURIComponent("연간_토요일_일정계획");
           const annualUrl = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?sheet=${annualSheetName}&tqx=out:json${cacheBuster}`;
-          const annualRes = await fetch(annualUrl);
-          const annualText = await annualRes.text();
+          const annualText = await sheetText["연간_토요일_일정계획"];
+          anySheetOk = true;
           const annualJson = JSON.parse(annualText.substr(47).slice(0, -2));
 
           if (annualJson && annualJson.table && annualJson.table.rows) {
@@ -2104,8 +2249,8 @@
         try {
           const msName = encodeURIComponent("월간_상세계획표");
           const msUrl = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?sheet=${msName}&tqx=out:json${cacheBuster}`;
-          const msRes = await fetch(msUrl);
-          const msText = await msRes.text();
+          const msText = await sheetText["월간_상세계획표"];
+          anySheetOk = true;
           const msJson = JSON.parse(msText.substr(47).slice(0, -2));
 
           if (msJson && msJson.table && msJson.table.rows) {
@@ -2179,8 +2324,8 @@
         try {
           const planSheetName = encodeURIComponent("활동계획서");
           const planUrl = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?sheet=${planSheetName}&tqx=out:json${cacheBuster}`;
-          const planRes = await fetch(planUrl);
-          const planText = await planRes.text();
+          const planText = await sheetText["활동계획서"];
+          anySheetOk = true;
           const planJson = JSON.parse(planText.substr(47).slice(0, -2));
 
           let loadedPlans = {};
@@ -2223,8 +2368,8 @@
         try {
           const runSheetName = encodeURIComponent("토요일_주간세부계획서");
           const runUrl = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?sheet=${runSheetName}&tqx=out:json${cacheBuster}`;
-          const runRes = await fetch(runUrl);
-          const runText = await runRes.text();
+          const runText = await sheetText["토요일_주간세부계획서"];
+          anySheetOk = true;
           const runJson = JSON.parse(runText.substr(47).slice(0, -2));
 
           if (runJson && runJson.table && runJson.table.rows) {
@@ -2252,7 +2397,7 @@
             if (loadedRundown.length > 0) {
               const rTbody = document.getElementById('rundown-tbody');
               if (rTbody) {
-                rTbody.innerHTML = loadedRundown.map(item => `
+                rundownHtml = rTbody.innerHTML = loadedRundown.map(item => `
                   <tr>
                     <td><span class="badge ${item.badge}">${item.type}</span></td>
                     <td class="sticky-col" style="font-weight:bold;">${item.time}</td>
@@ -2279,6 +2424,13 @@
         }
       }
       renderUI();
+      dataShownOnce = true;
+      if (anySheetOk) {
+        saveCache();
+        setLoadStatus('fresh');
+      } else {
+        setLoadStatus('failed');
+      }
     }
 
     function openTab(tabId) {
@@ -2304,6 +2456,10 @@
       });
     }
 
+    // 저장해 둔 지난 내용을 먼저 보여 주고, 바로 뒤에서 최신 내용으로 바꿔요
+    if (loadCache()) {
+      try { renderUI(); dataShownOnce = true; } catch (e) { console.log("저장본 표시 오류:", e); }
+    }
     fetchLiveSheetData(false);
   </script>
 </body>
