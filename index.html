@@ -1212,6 +1212,14 @@
     let activeMonth = new Date().getMonth() + 1;
     let selectedRundownDate = ""; 
     let rundownHtml = "";
+    let budgetFromSheet = false;
+    function parseMoney(cell) {
+      if (!cell) return 0;
+      if (typeof cell.v === 'number') return Math.round(cell.v);
+      const txt = String(cell.v != null ? cell.v : (cell.f || ''));
+      const digits = txt.replace(/[^0-9]/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
     let dataShownOnce = false;
     const SHEET_NAMES = ["세종_JOY", "대원출석_현황", "기능장_취득현황", "연간_토요일_일정계획", "월간_상세계획표", "활동계획서", "토요일_주간세부계획서"];
     const CACHE_KEY = "sejongJoyCache_v1";
@@ -1222,7 +1230,7 @@
         cacheSavedAt = Date.now();
         localStorage.setItem(CACHE_KEY, JSON.stringify({
           savedAt: cacheSavedAt, sheetId: GOOGLE_SHEET_ID,
-          members, honorStats, rawAnnual, rawMonthly, activityPlans, monthlyDetails, totalAnnualBudget, rundownHtml
+          members, honorStats, rawAnnual, rawMonthly, activityPlans, monthlyDetails, totalAnnualBudget, rundownHtml, budgetFromSheet
         }));
       } catch (e) { console.log("저장 실패:", e); }
     }
@@ -1234,6 +1242,7 @@
         members = c.members || []; honorStats = c.honorStats || []; rawAnnual = c.rawAnnual || [];
         rawMonthly = c.rawMonthly || []; activityPlans = c.activityPlans || {}; monthlyDetails = c.monthlyDetails || {};
         if (c.totalAnnualBudget) totalAnnualBudget = c.totalAnnualBudget;
+        budgetFromSheet = !!c.budgetFromSheet;
         rundownHtml = c.rundownHtml || "";
         cacheSavedAt = c.savedAt || 0;
         if (rundownHtml) { const t = document.getElementById('rundown-tbody'); if (t) t.innerHTML = rundownHtml; }
@@ -1481,7 +1490,9 @@
 
       document.getElementById('kpi-b-total').innerText = `${Math.floor(totalBudget / 10000).toLocaleString()}만`;
       document.getElementById('kpi-b-spent').innerText = spentBudget.toLocaleString();
-      document.getElementById('kpi-b-sub').innerText = `잔여 ${remBudget.toLocaleString()}원 (${budgetRate}%) (터치 시 내역)`;
+      document.getElementById('kpi-b-sub').innerText = budgetFromSheet
+        ? `잔여 ${remBudget.toLocaleString()}원 (${budgetRate}%) (터치 시 내역)`
+        : `⚠️ 시트 금액 확인 필요 (기본값 ${Math.floor(totalBudget / 10000).toLocaleString()}만 표시) · 잔여 ${remBudget.toLocaleString()}원`;
       document.getElementById('kpi-b-bar').style.width = `${budgetRate}%`;
 
       renderHonorViews();
@@ -2019,6 +2030,8 @@
       if (syncBtn) syncBtn.classList.add('spinning');
       setLoadStatus(dataShownOnce ? 'refreshing' : 'loading');
       let anySheetOk = false;
+      const prevBudgetFromSheet = budgetFromSheet;
+      budgetFromSheet = false;
       const cacheBuster = `&_=${Date.now()}`;
 
       try {
@@ -2033,6 +2046,12 @@
           req.catch(() => {});
           sheetText[name] = req;
         });
+        // 예산 칸은 따로 요청해요. 시트 A열에 글자와 숫자가 섞여 있어서, 탭 전체로 읽으면 숫자 칸이 빈칸으로 와요.
+        const budgetReq = fetch(sheetUrl("세종_JOY") + "&range=A8:H9&headers=1").then(res => {
+          if (!res.ok) throw new Error(`예산 ${res.status}`);
+          return res.text();
+        });
+        budgetReq.catch(() => {});
         // Apps Script 웹앱은 느려서, 시트에서 명단·기능장을 못 읽었을 때만 불러요
         let appDataPromise = null;
         const getAppData = () => {
@@ -2050,6 +2069,21 @@
 
           if (joyJson && joyJson.table && joyJson.table.rows) {
             let foundBudget = false;
+            // 1) 예산 칸만 따로 받은 결과에서 먼저 찾기
+            try {
+              const bJson = JSON.parse((await budgetReq).substr(47).slice(0, -2));
+              const bCols = (bJson && bJson.table && bJson.table.cols) || [];
+              const bRow = bJson && bJson.table && bJson.table.rows && bJson.table.rows[0] ? bJson.table.rows[0].c : null;
+              for (let c = 0; c < bCols.length && bRow; c++) {
+                const label = String((bCols[c] && bCols[c].label) || '').replace(/\s/g, '');
+                if (label.includes('편성예산')) {
+                  const money = parseMoney(bRow[c]);
+                  if (money > 0) { totalAnnualBudget = money; foundBudget = true; }
+                  break;
+                }
+              }
+            } catch (be) { console.log("예산 칸 읽기 오류:", be); }
+            if (foundBudget) budgetFromSheet = true;
             for (let i = 0; i < joyJson.table.rows.length; i++) {
               const r = joyJson.table.rows[i].c;
               if (!r) continue;
@@ -2078,6 +2112,7 @@
               }
               if (foundBudget) break;
             }
+            if (foundBudget) budgetFromSheet = true;
           }
         } catch (je) { console.log("총예산 연동 오류:", je); }
 
@@ -2652,6 +2687,7 @@
           setTimeout(() => syncBtn.classList.remove('spinning'), 400);
         }
       }
+      if (!anySheetOk) budgetFromSheet = prevBudgetFromSheet;
       renderUI();
       dataShownOnce = true;
       if (anySheetOk) {
