@@ -693,6 +693,13 @@
     .tw-label { flex: 0 0 70px; color: var(--text-muted); }
     .tw-val { color: #e9eef6; }
     .tw-foot { font-size: 13px; color: var(--text-muted); margin-top: 8px; text-align: right; }
+    .act-head { line-height: 1.45; }
+    .act-cell .act-head { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .act-steps { margin: 6px 0 0; padding-left: 1.5em; white-space: normal; }
+    .act-steps li { margin: 3px 0; line-height: 1.45; font-weight: 500; color: #dfe6f2; font-size: 14px; }
+    .tw-title .act-steps { margin-top: 8px; }
+    .tw-title .act-steps li { font-size: 16px; font-weight: 600; color: #e9eef6; }
+    .plan-full-title .act-steps li { font-size: 15px; }
   </style>
 </head>
 <body>
@@ -1199,6 +1206,33 @@
       renderFullMembersTable();
     }
 
+    // ===== 활동 제목: "제목 1. … 2. … 3. …"을 제목 + 번호 목록으로 나눠 보여 주기 =====
+    function splitActivityTitle(text) {
+      const src = String(text || '').replace(/\r/g, '').trim();
+      const starts = [];
+      let from = 0;
+      for (let k = 1; k <= 30; k++) {
+        const re = new RegExp(`(^|\\s)${k}(?:[.)]|(?=\\s))\\s*`, 'g');
+        re.lastIndex = from;
+        const m = re.exec(src);
+        if (!m) break;
+        starts.push({ numStart: m.index + m[1].length, textStart: m.index + m[0].length });
+        from = m.index + m[0].length;
+      }
+      if (starts.length < 2) return { head: src, items: [] };
+      const head = src.slice(0, starts[0].numStart).trim();
+      const items = starts.map((st, i) =>
+        src.slice(st.textStart, i + 1 < starts.length ? starts[i + 1].numStart : src.length).trim().replace(/[,;]\s*$/, '')
+      ).filter(Boolean);
+      return { head, items };
+    }
+    function formatTitleHtml(text) {
+      const { head, items } = splitActivityTitle(text);
+      const headHtml = head ? `<div class="act-head">${head.replace(/\n/g, '<br>')}</div>` : '';
+      if (items.length === 0) return headHtml;
+      return headHtml + `<ol class="act-steps">${items.map(it => `<li>${it.replace(/\n/g, ' ')}</li>`).join('')}</ol>`;
+    }
+
     function renderThisWeekCard() {
       const box = document.getElementById('this-week-card');
       if (!box) return;
@@ -1219,7 +1253,7 @@
           <span class="tw-when">📌 ${when} · ${dateLabel}</span>
           <span class="badge badge-plan">${formatCategoryShort(s.type)}</span>
         </div>
-        <div class="tw-title">${s.title.replace(/[\n\r]/g, '<br>')}</div>
+        <div class="tw-title">${formatTitleHtml(s.title)}</div>
         ${line('담당 교사', s.teacher)}
         ${line('장소', s.place)}
         ${line('준비물', mat)}
@@ -1284,7 +1318,7 @@
           <td>${s.q}</td>
           <td><span class="badge badge-plan">${formatCategoryShort(s.type)}</span></td>
           <td class="text-left wrap-text-full">
-            <div class="clamp-2" style="font-weight:600; color:#fff;">${htmlTitle}</div>
+            <div class="act-cell" style="font-weight:600; color:#fff;">${formatTitleHtml(s.title)}</div>
             ${hasPlan ? '<div style="margin-top: 5px;"><span class="badge-doc">📄 계획서</span></div>' : ''}
           </td>
           <td style="white-space: normal; word-break: keep-all; min-width: 60px; line-height: 1.3;">
@@ -1360,7 +1394,7 @@
           <td class="sticky-col"><strong>${formatDateShort(item.date)}</strong></td>
           <td><span class="badge badge-done">${formatCategoryShort(item.type)}</span></td>
           <td class="text-left wrap-text-full">
-            <div class="clamp-2" style="font-weight:600; color:#fff;">${htmlTitle}</div>
+            <div class="act-cell" style="font-weight:600; color:#fff;">${formatTitleHtml(item.title)}</div>
             ${hasPlan ? '<div style="margin-top: 5px;"><span class="badge-doc">📄 계획서</span></div>' : ''}
           </td>
           <td style="white-space: normal; word-break: keep-all; min-width: 60px; line-height: 1.3;">
@@ -1405,7 +1439,7 @@
         const jsTitle = curPlan.title.replace(/[\n\r]/g, ' '); 
         
         const ovTitleElem = document.getElementById('ov-title');
-        ovTitleElem.innerHTML = `[${curPlan.type}] ${htmlTitle} ${hasPlan ? '<span class="badge-doc">📄 계획서 보기</span>' : ''}`;
+        ovTitleElem.innerHTML = `<span class="badge badge-plan">${curPlan.type}</span> ${formatTitleHtml(curPlan.title)} ${hasPlan ? '<span class="badge-doc">📄 계획서 보기</span>' : ''}`;
         
         const ovTitleCard = document.getElementById('ov-title-card');
         ovTitleCard.onclick = () => {
@@ -1481,7 +1515,7 @@
         `}).join('');
       }
 
-      const fullTitleHtml = `<div class="plan-full-title">${String(title)}${place ? ` <span style="color:var(--text-muted); font-weight:normal;">· ${place}</span>` : ''}</div>`;
+      const fullTitleHtml = `<div class="plan-full-title">${formatTitleHtml(title)}${place ? ` <span style="color:var(--text-muted); font-weight:normal;">· ${place}</span>` : ''}</div>`;
       openCustomModal(`📝 활동계획서 - ${dateStr} [${teacher}]`, fullTitleHtml + contentHtml);
     }
 
@@ -1580,7 +1614,7 @@
           <td class="sticky-col"><strong>${formatDateShort(s.date)}</strong></td>
           <td><span class="badge badge-plan">${formatCategoryShort(s.type)}</span></td>
           <td class="text-left wrap-text-full">
-            <div style="font-weight:600; color:#fff;">${s.title.replace(/[\n\r]/g, '<br>')}</div>
+            <div class="act-cell" style="font-weight:600; color:#fff;">${formatTitleHtml(s.title)}</div>
           </td>
           <td>${s.teacher}</td>
           <td>${s.place}</td>
@@ -1645,7 +1679,7 @@
           <td>${item.no}</td>
           <td class="sticky-col"><strong>${formatDateShort(item.date)}</strong></td>
           <td class="text-left wrap-text-full">
-            <div style="font-weight:600; color:#fff;">${item.title.replace(/[\n\r]/g, '<br>')}</div>
+            <div class="act-cell" style="font-weight:600; color:#fff;">${formatTitleHtml(item.title)}</div>
           </td>
           <td>${item.teacher}</td>
           <td>${item.place}</td>
@@ -2214,7 +2248,7 @@
 
                 const quarterVal = r[qCol] && r[qCol].v ? String(r[qCol].v).trim() : "";
                 const typeVal = r[typeCol] && r[typeCol].v ? String(r[typeCol].v).trim() : "";
-                const titleVal = r[titleCol] && r[titleCol].v ? String(r[titleCol].v).trim().replace(/[\n\r]/g, ' ').replace(/'/g, '`').replace(/"/g, '＂') : "";
+                const titleVal = r[titleCol] && r[titleCol].v ? String(r[titleCol].v).trim().replace(/\r/g, '').replace(/'/g, '`').replace(/"/g, '＂') : "";
                 const fieldVal = typeVal; 
                 const teacherVal = r[teacherCol] && r[teacherCol].v ? String(r[teacherCol].v).trim().replace(/[\n\r]/g, ' ').replace(/'/g, '`').replace(/"/g, '＂') : "";
                 const placeVal = r[placeCol] && r[placeCol].v ? String(r[placeCol].v).trim().replace(/[\n\r]/g, ' ').replace(/'/g, '`').replace(/"/g, '＂') : "소예배실";
