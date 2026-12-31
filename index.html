@@ -748,6 +748,18 @@
     .field-card[onclick*="'봉사'"] { background: #3b2410; border-color: #8a4f1f; border-left-color: #e67e22; }
     .field-card[onclick*="'특별'"] { background: #3d1a2e; border-color: #8c3a63; border-left-color: #e2609c; }
     .field-card:hover { filter: brightness(1.15); }
+    /* ===== 운영 현황 구역 나누기 (2027-01) ===== */
+    .dash-zone { border-radius: 12px; padding: 12px 10px; margin-bottom: 18px; border: 1px solid; border-top-width: 4px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); }
+    .zone-summary { background: #20232d; border-color: #363b4a; border-top-color: #e5a93b; }
+    .card.zone-field { background: #15263d; border-color: #2b4a70; border-top-color: #3498db; }
+    .card.zone-honor { background: #221a36; border-color: #4a3a6b; border-top-color: #a569d6; }
+    .zone-title { font-size: 16px; font-weight: 800; color: var(--accent-gold); margin-bottom: 10px; }
+    .zone-field .card-title > span:first-child { color: #8fd0ff; }
+    .zone-honor .card-title > span:first-child { color: #d6b3f7; }
+    .dash-zone .this-week-card { margin-bottom: 10px; }
+    .dash-zone .kpi-grid { margin-bottom: 0; }
+    .dash-zone .kpi-card, .dash-zone .field-card { box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); }
+    .zone-honor .table-container { border-color: #4a3a6b; }
   </style>
 </head>
 <body>
@@ -782,6 +794,8 @@
 
   <main>
     <div id="tab-dash" class="tab-content active">
+      <section class="dash-zone zone-summary">
+      <div class="zone-title">📌 이번 주 · 운영 요약</div>
       <div id="this-week-card" class="card this-week-card" style="display:none;"></div>
       <div class="kpi-grid">
         <div class="kpi-card green" onclick="showCompletedActivities()">
@@ -822,8 +836,9 @@
           <div class="progress-bar-wrap"><div class="progress-bar-fill" id="kpi-b-bar" style="width: 0%;"></div></div>
         </div>
       </div>
+      </section>
 
-      <div class="card">
+      <div class="card dash-zone zone-field">
         <div class="card-title">
           <span>📊 2027 안식일활동 영역별 계획 및 비중</span>
           <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">카드 터치 시 일정 확인 👆</span>
@@ -868,7 +883,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card dash-zone zone-honor">
         <div class="card-title">
           <span>🎖️ 기능장 <span id="honor-card-label">전체 누적</span> 취득 현황</span>
           <span style="font-size:12px; color:var(--text-muted); font-weight:normal;">기능장 이름 클릭 시 취득 대원 확인 👆</span>
