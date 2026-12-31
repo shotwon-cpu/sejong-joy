@@ -1218,6 +1218,8 @@
       if (!box) return;
       const years = new Set(honorStats.map(h => honorYearOf(h)));
       years.add(new Date().getFullYear());
+      // 연간 일정에 있는 해도 버튼으로 보여 줘요 (2027 기능장 열이 아직 없어도 2027년 버튼이 보이게)
+      rawAnnual.forEach(a => { const y = parseInt(String(a.date || '').substring(0, 4)); if (y >= 2000 && y <= 2100) years.add(y); });
       const list = ['all', ...Array.from(years).sort((a, b) => a - b)];
       box.innerHTML = list.map(y => {
         const label = y === 'all' ? '전체 누적' : `${y}년`;
