@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#03070f">
+  <meta name="theme-color" content="#fffaf0">
   <meta name="apple-mobile-web-app-title" content="세종 JOY 클럽">
   <meta name="application-name" content="세종 JOY 클럽">
   <title>2027 세종 JOY 클럽 운영 현황</title>
@@ -760,6 +760,130 @@
     .dash-zone .kpi-grid { margin-bottom: 0; }
     .dash-zone .kpi-card, .dash-zone .field-card { box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45); }
     .zone-honor .table-container { border-color: #4a3a6b; }
+    /* ===================================================================
+       밝은 크림 테마 (B안, 2027-01) — 위의 어두운 색 규칙을 모두 덮어써요
+       =================================================================== */
+    :root {
+      --bg-color: #fbf6ea;
+      --card-bg: #ffffff;
+      --card-inner: #fffdf7;
+      --accent-gold: #8a5d00;
+      --gold-fill: #e0a83a;
+      --accent-blue: #1f6fb2;
+      --accent-green: #1e8449;
+      --accent-purple: #7d3c98;
+      --accent-orange: #b35400;
+      --accent-teal: #117a65;
+      --accent-red: #c0392b;
+      --text-white: #1f2430;
+      --text-strong: #1f2430;
+      --text-body: #2c3341;
+      --text-muted: #5b6475;
+      --border-color: #e3d6b8;
+      --row-even: #fffdf8;
+      --row-odd: #fbf5e8;
+      --input-bg: #ffffff;
+    }
+    body { color: var(--text-strong); }
+    header { background-color: #fffaf0; border-bottom: 1px solid #e8dcc0; }
+    .logo-text h1 { color: #8a5d00; }
+    .sync-btn { background: #ffffff; color: #1f2430; border-color: #e0d3b4; }
+    #toast-msg { background: #ffffff; color: #17703c; border-color: #17703c; box-shadow: 0 4px 15px rgba(90, 70, 20, 0.18); }
+    .nav-tabs { background: #f4ecd8; border-color: #e3d6b8; }
+    .nav-tab { color: #4a5262; }
+    .nav-tab.active { background: var(--gold-fill); color: #1f2430; }
+
+    .card { background: #ffffff; border-color: var(--border-color); box-shadow: 0 2px 8px rgba(120, 90, 30, 0.08); }
+    .card-title { color: #8a5d00; }
+
+    .kpi-card, .kpi-card.green, .kpi-card.blue, .kpi-card.gold, .kpi-card.red { background: #ffffff; }
+    .kpi-card.green { border-color: #cfe8d9; }
+    .kpi-card.blue { border-color: #cfe0f2; }
+    .kpi-card.gold { border-color: #ecdcb3; }
+    .kpi-card.red { border-color: #f1d0cc; }
+    .kpi-card.green::after { background: #27ae60; }
+    .kpi-card.blue::after { background: #2e86c1; }
+    .kpi-card.gold::after, .kpi-card::after { background: var(--gold-fill); }
+    .kpi-card.red::after { background: #e74c3c; }
+    .kpi-card:hover, .kpi-card.green:hover, .kpi-card.blue:hover, .kpi-card.gold:hover, .kpi-card.red:hover { background: #fffaf0; border-color: var(--gold-fill); }
+    .kpi-value { color: #1f2430; }
+    .kpi-sub, .click-hint { color: #8a5d00; }
+
+    .table-container { border-color: var(--border-color); }
+    th, th.sticky-col { background: #f1e4c4 !important; color: #6b4a00; border-bottom-color: #e3d6b8; }
+    td { color: #2c3341; border-bottom-color: rgba(60, 45, 10, 0.06); }
+    tbody tr:hover { background-color: rgba(224, 168, 58, 0.14) !important; }
+    tbody tr:hover td.sticky-col { background-color: #fbefd2 !important; }
+
+    .badge-done { background: #e3f4ea; color: #17703c; border-color: #7ccb9a; }
+    .badge-plan { background: #e7f1fb; color: #1f6fb2; border-color: #7fb1dd; }
+    .badge-adv { background: #fdeee0; color: #b35400; border-color: #f0b27a; }
+    .badge-path { background: #f3e8f8; color: #7d3c98; border-color: #c39bd3; }
+    .badge-honor { background: #e3f4ea; color: #17703c; }
+    .badge-doc { background: #fbf0d6; color: #8a5d00; border-color: var(--gold-fill); }
+    .badge-none { color: #9aa3b2; }
+    .badge-status-done { background: #e3f4ea; color: #17703c; border-color: #7ccb9a; }
+    .badge-status-plan { background: #f0f1f4; color: #4a5262; border-color: #c5cad3; }
+    .honor-th-title { color: #6b4a00; }
+    .honor-th-date { color: #6b5a3a; }
+
+    .filter-btn { background: #ffffff; color: #4a5262; border-color: #e0d3b4; }
+    .filter-btn.active { background: var(--gold-fill); color: #1f2430; }
+    .progress-bar-wrap { background: #ece3cf; }
+    .progress-bar-fill { background: linear-gradient(90deg, #e0a83a, #27ae60); }
+
+    .field-card { background: #ffffff; }
+    .field-card .field-name, .field-name { color: #1f2430; }
+    .field-stat { color: #8a5d00; }
+    .field-card[onclick*="'기능'"] { background: #ffffff; border-color: #cfe8d9; border-left-color: #27ae60; }
+    .field-card[onclick*="'정기'"] { background: #ffffff; border-color: #cfe0f2; border-left-color: #2e86c1; }
+    .field-card[onclick*="'영성'"] { background: #ffffff; border-color: #e2d3ef; border-left-color: #8e44ad; }
+    .field-card[onclick*="'야외'"] { background: #ffffff; border-color: #cdeae4; border-left-color: #16a085; }
+    .field-card[onclick*="'봉사'"] { background: #ffffff; border-color: #f3dcc6; border-left-color: #e67e22; }
+    .field-card[onclick*="'특별'"] { background: #ffffff; border-color: #f1d2e1; border-left-color: #d6457f; }
+    .field-card:hover { filter: none; background: #fffaf0; }
+
+    .overview-item { background: #fffdf7; border-color: var(--border-color); }
+    .overview-label { color: #8a5d00; background: #fbf0d6; border-color: #ecd9a8; }
+    .overview-val { color: #2c3341; }
+
+    .modal-overlay { background: rgba(50, 38, 12, 0.45); }
+    .modal-content { background: #fffdf8; border-color: var(--gold-fill); box-shadow: 0 12px 35px rgba(60, 45, 10, 0.25); }
+    .modal-header { background: #f7ecd2; border-bottom-color: #e3d6b8; }
+    .modal-title { color: #8a5d00; }
+    .modal-close-btn { background: #ffffff; color: #1f2430; border-color: #e0d3b4; }
+    .plan-card-box { background: #ffffff; border-color: #eadfc6; }
+    .plan-card-title { color: #8a5d00; border-bottom-color: #eadfc6; }
+    .plan-text-content { color: #2c3341; }
+    .att-check-item { background: #ffffff; border-color: #e3d6b8; color: #1f2430; }
+    .att-check-item.checked { background: #e3f4ea; border-color: #27ae60; }
+    .att-submit-btn { background: #1e8449; color: #ffffff; }
+    .att-submit-btn:disabled { background: #b8bfcb; }
+
+    .plan-full-title { color: #1f2430; }
+    .load-status { background: #fbf0d6; color: #8a5d00; }
+    .load-status.fresh { background: #e3f4ea; color: #17703c; }
+    .load-status.failed { background: #fdecea; color: #b03a2e; }
+
+    .this-week-card {
+      background: linear-gradient(135deg, #fff4d9 0%, #fffdf6 65%);
+      border: 2px solid var(--gold-fill);
+      box-shadow: 0 6px 18px rgba(224, 168, 58, 0.25);
+    }
+    .this-week-card .tw-when { color: #8a5d00; }
+    .this-week-card .tw-label { color: #6b5a3a; }
+    .tw-title, .tw-val { color: #1f2430; }
+    .act-steps li, .tw-title .act-steps li { color: #2c3341; }
+
+    .dash-zone { box-shadow: 0 3px 12px rgba(120, 90, 30, 0.10); }
+    .zone-summary { background: #f8e7b9; border-color: #e6cd84; border-top-color: #c9962b; }
+    .card.zone-field { background: #efe6d2; border-color: #dacba8; border-top-color: #a07a3c; }
+    .card.zone-honor { background: #f5e1d3; border-color: #e3c3ad; border-top-color: #c0784b; }
+    .zone-title { color: #7a5200; }
+    .zone-field .card-title > span:first-child { color: #6b4e1f; }
+    .zone-honor .card-title > span:first-child { color: #7d4523; }
+    .zone-honor .table-container { border-color: #e3c3ad; }
+    .dash-zone .kpi-card, .dash-zone .field-card { box-shadow: 0 2px 6px rgba(120, 90, 30, 0.12); }
   </style>
 </head>
 <body>
@@ -976,7 +1100,7 @@
       <div class="card">
         <div class="card-title">
           <span>👥 대원 출석 및 기능장 명부</span>
-          <button class="sync-btn" style="background:#27ae60; border-color:#2ecc71;" onclick="openAttendanceModal()">
+          <button class="sync-btn" style="background:#1e8449; border-color:#1e8449; color:#ffffff;" onclick="openAttendanceModal()">
             📝 원격 출석체크
           </button>
         </div>
@@ -1383,7 +1507,7 @@
           <td>${s.q}</td>
           <td><span class="badge badge-plan">${formatCategoryShort(s.type)}</span></td>
           <td class="text-left wrap-text-full">
-            <div class="act-cell" style="font-weight:600; color:#fff;">${formatTitleHtml(s.title)}</div>
+            <div class="act-cell" style="font-weight:600; color:var(--text-strong);">${formatTitleHtml(s.title)}</div>
             ${hasPlan ? '<div style="margin-top: 5px;"><span class="badge-doc">📄 계획서</span></div>' : ''}
           </td>
           <td style="white-space: normal; word-break: keep-all; min-width: 60px; line-height: 1.3;">
@@ -1426,7 +1550,7 @@
         <tr>
           <td><span style="color:var(--accent-gold); font-weight:700;">${m.age}세</span></td>
           <td><span class="badge ${m.dept === '어드벤처러' ? 'badge-adv' : 'badge-path'}">${m.dept}</span></td>
-          <td class="sticky-col" style="font-weight:700; color:#fff; font-size:15px;">${m.name}</td>
+          <td class="sticky-col" style="font-weight:700; color:var(--text-strong); font-size:15px;">${m.name}</td>
           <td>${m.days}일</td>
           <td style="font-weight:700; color:var(--accent-gold);">${m.rate}</td>
           <td><span class="badge badge-done">${memberHonorCount(m)}개</span></td>
@@ -1459,17 +1583,17 @@
           <td class="sticky-col"><strong>${formatDateShort(item.date)}</strong></td>
           <td><span class="badge badge-done">${formatCategoryShort(item.type)}</span></td>
           <td class="text-left wrap-text-full">
-            <div class="act-cell" style="font-weight:600; color:#fff;">${formatTitleHtml(item.title)}</div>
+            <div class="act-cell" style="font-weight:600; color:var(--text-strong);">${formatTitleHtml(item.title)}</div>
             ${hasPlan ? '<div style="margin-top: 5px;"><span class="badge-doc">📄 계획서</span></div>' : ''}
           </td>
           <td style="white-space: normal; word-break: keep-all; min-width: 60px; line-height: 1.3;">
             <div>${item.teacher}</div>
           </td>
           <td>${item.place}</td>
-          <td class="text-left wrap-text-full" style="color:#cbd5e1; font-size:14px;">
+          <td class="text-left wrap-text-full" style="color:var(--text-body); font-size:14px;">
              <div>${details.order.replace(/[\n\r]/g, '<br>')}</div>
           </td>
-          <td class="text-left wrap-text-full" style="color:#cbd5e1; font-size:14px;">
+          <td class="text-left wrap-text-full" style="color:var(--text-body); font-size:14px;">
              <div>${details.mat.replace(/[\n\r]/g, '<br>')}</div>
           </td>
           <td>${(item.budget || 0).toLocaleString()}원</td>
@@ -1564,7 +1688,7 @@
         contentHtml = `
           <div style="padding: 30px 10px; text-align: center; color: var(--text-muted);">
             <div style="font-size: 36px; margin-bottom: 10px;">📋</div>
-            <div style="font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 6px;">[${title.replace(/[\n\r]/g, ' ')}]</div>
+            <div style="font-size: 16px; font-weight: bold; color:var(--text-strong); margin-bottom: 6px;">[${title.replace(/[\n\r]/g, ' ')}]</div>
             <div style="font-size: 14px;">등록된 교사 활동계획서가 아직 없습니다.</div>
             <div style="font-size: 13px; margin-top: 10px; color: var(--accent-gold);">💡 구글 시트 '활동계획서' 탭에 일자(${dateStr})와 내용을 추가하면 자동 연동됩니다.</div>
           </div>
@@ -1597,7 +1721,7 @@
       const tbody = rawAnnual.map(s => `
         <tr>
           <td class="sticky-col"><strong>${formatDateShort(s.date)}</strong></td>
-          <td class="text-left truncate-text" style="font-weight:600; color:#fff;" title="${s.title.replace(/[\n\r]/g, ' ')}">${s.title.replace(/[\n\r]/g, ' ')}</td>
+          <td class="text-left truncate-text" style="font-weight:600; color:var(--text-strong);" title="${s.title.replace(/[\n\r]/g, ' ')}">${s.title.replace(/[\n\r]/g, ' ')}</td>
           <td style="color:var(--accent-gold); font-weight:bold;">${(s.budget || 0).toLocaleString()}원</td>
           <td><span class="badge ${s.status === '완료' ? 'badge-status-done' : 'badge-status-plan'}">${s.status}</span></td>
         </tr>
@@ -1620,7 +1744,7 @@
       const tbody = earners.map(m => `
         <tr>
           <td><span class="badge ${m.dept === '어드벤처러' ? 'badge-adv' : 'badge-path'}">${m.dept}</span></td>
-          <td class="sticky-col" style="font-weight:700; color:#fff; font-size:15px;">${m.name}</td>
+          <td class="sticky-col" style="font-weight:700; color:var(--text-strong); font-size:15px;">${m.name}</td>
           <td><span class="badge badge-done">${memberHonorCount(m)}개</span></td>
           <td><span class="badge badge-done">취득 완료</span></td>
         </tr>
@@ -1647,7 +1771,7 @@
       const tbody = members.map(m => `
         <tr>
           <td><span class="badge ${m.dept === '어드벤처러' ? 'badge-adv' : 'badge-path'}">${m.dept}</span></td>
-          <td class="sticky-col" style="font-weight:700; color:#fff;">${m.name}</td>
+          <td class="sticky-col" style="font-weight:700; color:var(--text-strong);">${m.name}</td>
           <td><span class="badge badge-done">${memberHonorCount(m)}개</span></td>
           ${visibleHonorIdx().map(i => {
             const isEarned = m.honors && m.honors[i] === 1;
@@ -1679,7 +1803,7 @@
           <td class="sticky-col"><strong>${formatDateShort(s.date)}</strong></td>
           <td><span class="badge badge-plan">${formatCategoryShort(s.type)}</span></td>
           <td class="text-left wrap-text-full">
-            <div class="act-cell" style="font-weight:600; color:#fff;">${formatTitleHtml(s.title)}</div>
+            <div class="act-cell" style="font-weight:600; color:var(--text-strong);">${formatTitleHtml(s.title)}</div>
           </td>
           <td>${s.teacher}</td>
           <td>${s.place}</td>
@@ -1706,7 +1830,7 @@
         <tr>
           <td><span style="color:var(--accent-gold); font-weight:700;">${m.age}세</span></td>
           <td><span class="badge ${m.dept === '어드벤처러' ? 'badge-adv' : 'badge-path'}">${m.dept}</span></td>
-          <td class="sticky-col" style="font-weight:700; color:#fff; font-size:15px;">${m.name}</td>
+          <td class="sticky-col" style="font-weight:700; color:var(--text-strong); font-size:15px;">${m.name}</td>
           <td>${m.days}일</td>
           <td style="font-weight:700; color:var(--accent-gold);">${m.rate}</td>
           <td><span class="badge badge-done">${m.hCount}개 취득</span></td>
@@ -1744,7 +1868,7 @@
           <td>${item.no}</td>
           <td class="sticky-col"><strong>${formatDateShort(item.date)}</strong></td>
           <td class="text-left wrap-text-full">
-            <div class="act-cell" style="font-weight:600; color:#fff;">${formatTitleHtml(item.title)}</div>
+            <div class="act-cell" style="font-weight:600; color:var(--text-strong);">${formatTitleHtml(item.title)}</div>
           </td>
           <td>${item.teacher}</td>
           <td>${item.place}</td>
@@ -1791,7 +1915,7 @@
         <div class="att-check-item checked" id="att-box-${idx}" onclick="toggleAttCheck(${idx})">
           <div style="text-align:left;">
             <div style="font-size:13px; color:var(--text-muted);">${m.dept}</div>
-            <div style="font-size:15px; font-weight:bold; color:#fff;">${m.name}</div>
+            <div style="font-size:15px; font-weight:bold; color:var(--text-strong);">${m.name}</div>
           </div>
           <input type="checkbox" id="att-input-${idx}" data-name="${m.name}" checked onclick="event.stopPropagation(); updateAttBoxStyle(${idx});">
         </div>
@@ -1801,7 +1925,7 @@
         <div>
           <div style="margin-bottom: 12px; display:flex; gap:8px; align-items:center;">
             <label style="font-size:14px; color:var(--accent-gold); font-weight:bold; white-space:nowrap;">출석 주차:</label>
-            <select id="att-week-select" onchange="updateModalCheckboxes()" style="background:#0e1b33; color:#fff; border:1px solid #24385a; padding:4px 6px; border-radius:6px; flex:1; font-size:14px;">
+            <select id="att-week-select" onchange="updateModalCheckboxes()" style="background:var(--input-bg); color:var(--text-strong); border:1px solid var(--border-color); padding:4px 6px; border-radius:6px; flex:1; font-size:14px;">
               ${optionsHtml}
             </select>
             <button class="filter-btn" onclick="toggleAllAttendance(true)">전체출석</button>
@@ -2501,7 +2625,7 @@
                     <td><span class="badge ${item.badge}">${item.type}</span></td>
                     <td class="sticky-col" style="font-weight:bold;">${item.time}</td>
                     <td>${item.duration}</td>
-                    <td class="text-left" style="font-weight:600; color:#fff;">${item.content}</td>
+                    <td class="text-left" style="font-weight:600; color:var(--text-strong);">${item.content}</td>
                     <td>${item.teacher}</td>
                     <td class="text-left">${item.mat || '-'}</td>
                   </tr>
