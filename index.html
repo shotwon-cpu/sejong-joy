@@ -6,9 +6,9 @@
   <title>2027 세종 JOY 클럽 운영 현황</title>
   <style>
     :root {
-      --bg-color: #0b1528;
-      --card-bg: #111e36;
-      --card-inner: #182846;
+      --bg-color: #060b16;
+      --card-bg: #15233d;
+      --card-inner: #1c2d4d;
       --accent-gold: #e5a93b;
       --accent-blue: #2980b9;
       --accent-green: #27ae60;
@@ -18,9 +18,9 @@
       --accent-red: #e74c3c;
       --text-white: #ffffff;
       --text-muted: #b3c1da;
-      --border-color: #24385a;
-      --row-even: #13223f;
-      --row-odd: #0e192f;
+      --border-color: #2c4268;
+      --row-even: #182a4b;
+      --row-odd: #111f3a;
     }
 
     * {
@@ -700,6 +700,46 @@
     .tw-title .act-steps { margin-top: 8px; }
     .tw-title .act-steps li { font-size: 16px; font-weight: 600; color: #e9eef6; }
     .plan-full-title .act-steps li { font-size: 15px; }
+    /* ===== 카드 배경색 구분 (2027-01) ===== */
+    header { background-color: #03070f; }
+    .card { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+
+    /* 위쪽 숫자 카드: 왼쪽 띠 색과 같은 계열의 옅은 배경 */
+    .kpi-card { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); padding: 10px 10px 10px 14px; }
+    .kpi-card::after { width: 5px; }
+    .kpi-card.green { background: linear-gradient(135deg, #17392d 0%, #102a22 100%); border-color: #2f6e52; }
+    .kpi-card.green::after { background: #2ecc71; }
+    .kpi-card.blue { background: linear-gradient(135deg, #16335a 0%, #0f2645 100%); border-color: #2d5f93; }
+    .kpi-card.blue::after { background: #3498db; }
+    .kpi-card.gold { background: linear-gradient(135deg, #3b2f10 0%, #2b220b 100%); border-color: #7a6024; }
+    .kpi-card.gold::after { background: #e5a93b; }
+    .kpi-card.red { background: linear-gradient(135deg, #3d1b1e 0%, #2c1315 100%); border-color: #7d3236; }
+    .kpi-card.red::after { background: #e74c3c; }
+    .kpi-card.green:hover { background: #1c4535; }
+    .kpi-card.blue:hover { background: #1b3d6b; }
+    .kpi-card.gold:hover { background: #473813; }
+    .kpi-card.red:hover { background: #4a2125; }
+
+    /* 이번 주 토요일 카드: 가장 눈에 띄게 */
+    .this-week-card {
+      background: linear-gradient(135deg, #4a3810 0%, #2a2410 45%, #1a2848 100%);
+      border: 2px solid #f0b443;
+      box-shadow: 0 0 0 1px rgba(240, 180, 67, 0.25), 0 6px 20px rgba(240, 180, 67, 0.18);
+      padding: 14px 12px;
+    }
+    .this-week-card .tw-when { color: #ffd27a; }
+    .this-week-card .tw-label { color: #e3cfa3; }
+
+    /* 영역별 계획 카드: 영역마다 다른 색 */
+    .field-card { border-left-width: 4px; }
+    .field-card .field-name { color: #f1f5fb; }
+    .field-card[onclick*="'기능'"] { background: #163a2d; border-color: #2f6e52; border-left-color: #2ecc71; }
+    .field-card[onclick*="'정기'"] { background: #15335a; border-color: #2d5f93; border-left-color: #3498db; }
+    .field-card[onclick*="'영성'"] { background: #2e1b40; border-color: #6b3a8c; border-left-color: #a569d6; }
+    .field-card[onclick*="'야외'"] { background: #113733; border-color: #1f7a6e; border-left-color: #1abc9c; }
+    .field-card[onclick*="'봉사'"] { background: #3b2410; border-color: #8a4f1f; border-left-color: #e67e22; }
+    .field-card[onclick*="'특별'"] { background: #3d1a2e; border-color: #8c3a63; border-left-color: #e2609c; }
+    .field-card:hover { filter: brightness(1.15); }
   </style>
 </head>
 <body>
@@ -755,7 +795,7 @@
           <div class="kpi-sub" id="kpi-m-sub">어드 0명 / 패파 0명 (터치 시 명부)</div>
         </div>
 
-        <div class="kpi-card" onclick="showHonorsSummaryModal()">
+        <div class="kpi-card gold" onclick="showHonorsSummaryModal()">
           <div class="kpi-label">
             <span>기능장 취득 합계 <span id="kpi-h-label" style="font-size:12px;color:var(--text-muted);">(전체 누적)</span></span>
             <span class="click-hint">명부보기 👆</span>
@@ -814,7 +854,7 @@
           <div class="field-card" onclick="showFieldDetails('특별')">
             <div class="field-name">🎉 특별/진급/휴식</div>
             <div class="field-stat" id="stat-special">0회 (0%)</div>
-            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar-special" style="width: 0%; background:#e67e22;"></div></div>
+            <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar-special" style="width: 0%; background:#e2609c;"></div></div>
             <div class="field-click-tip">일정 보기 ➔</div>
           </div>
         </div>
