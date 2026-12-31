@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>2026 세종 JOY 클럽 운영 현황</title>
+  <title>2027 세종 JOY 클럽 운영 현황</title>
   <style>
     :root {
       --bg-color: #0b1528;
@@ -734,7 +734,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>📊 2026 안식일활동 영역별 계획 및 비중</span>
+          <span>📊 2027 안식일활동 영역별 계획 및 비중</span>
           <span style="font-size:12px; color:#8fa0be; font-weight:normal;">카드 터치 시 일정 확인 👆</span>
         </div>
         <div class="field-grid">
@@ -893,7 +893,7 @@
         <div class="overview-grid">
           <div class="overview-item">
             <span class="overview-label">일시</span>
-            <span class="overview-val" id="ov-date">2026년 매주 토요일(안식일) 13:00 ~ 15:00</span>
+            <span class="overview-val" id="ov-date">2027년 매주 토요일(안식일) 13:00 ~ 15:00</span>
           </div>
           <div class="overview-item" id="ov-title-card" style="cursor: pointer;">
             <span class="overview-label">활동 주제</span>
@@ -1924,7 +1924,7 @@
         } catch (he) { console.log("기능장 동적 파싱 실패:", he); }
 
         try {
-          const annualSheetName = encodeURIComponent("2026_연간_토요일_일정계획");
+          const annualSheetName = encodeURIComponent("연간_토요일_일정계획");
           const annualUrl = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?sheet=${annualSheetName}&tqx=out:json${cacheBuster}`;
           const annualRes = await fetch(annualUrl);
           const annualText = await annualRes.text();
