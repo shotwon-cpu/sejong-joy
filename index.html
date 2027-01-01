@@ -897,6 +897,9 @@
     .kpi-sub { color: #8a6a2e; }
     /* 이번 주 카드: 담당 교사·장소·준비물 이름표를 굵고 진하게 */
     .this-week-card .tw-label { font-weight: 800; color: #3a2a10; }
+    /* 이번 주 카드: 활동계획서가 있으면 카드 폭 전체 금색 버튼 */
+    .tw-plan-btn { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; border: none; border-radius: 12px; background: var(--gold-fill); color: #1f2430; font-size: 16px; font-weight: 800; font-family: inherit; text-align: center; cursor: pointer; box-shadow: 0 2px 6px rgba(120, 90, 30, 0.25); }
+    .tw-plan-btn:active { transform: translateY(1px); box-shadow: 0 1px 3px rgba(120, 90, 30, 0.25); }
   </style>
 </head>
 <body>
@@ -1468,7 +1471,7 @@
         ${line('담당 교사', s.teacher)}
         ${line('장소', s.place)}
         ${line('준비물', mat)}
-        <div class="tw-foot">${hasPlan ? '📄 활동계획서 있음 · ' : ''}눌러서 자세히 보기 👆</div>
+        ${hasPlan ? '<button type="button" class="tw-plan-btn">📄 활동계획서 보기 ›</button>' : '<div class="tw-foot">눌러서 자세히 보기 👆</div>'}
       `;
       box.onclick = () => showActivityPlanModal(s.date, s.title.replace(/[\n\r]/g, ' '), s.teacher, s.place);
       box.style.display = '';
