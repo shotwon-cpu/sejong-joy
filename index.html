@@ -687,6 +687,7 @@
     .filter-btn { font-size: 14px; padding: 5px 10px; }
     .badge-status-done { background: rgba(39, 174, 96, 0.3); color: #43e586; border: 1px solid #2ecc71; }
     .badge-status-plan { background: rgba(179, 193, 218, 0.12); color: #d3dcec; border: 1px solid #5b6f93; }
+    .badge-status-cancel { background: rgba(150, 150, 150, 0.15); color: #bbbbbb; border: 1px solid #777; text-decoration: line-through; }
     .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
     .plan-full-title { font-size: 16px; font-weight: 700; color: #fff; line-height: 1.5; padding: 4px 2px 12px; border-bottom: 1px solid var(--border-color); margin-bottom: 10px; }
     .load-status { font-size: 13px; padding: 6px 10px; margin-top: 6px; border-radius: 6px; background: rgba(229, 169, 59, 0.12); color: var(--accent-gold); transition: opacity 0.4s ease; }
@@ -824,6 +825,7 @@
     .badge-none { color: #9aa3b2; }
     .badge-status-done { background: #e3f4ea; color: #17703c; border-color: #7ccb9a; }
     .badge-status-plan { background: #f0f1f4; color: #4a5262; border-color: #c5cad3; }
+    .badge-status-cancel { background: #ececec; color: #5c5c5c; border-color: #bdbdbd; text-decoration: line-through; }
     .honor-th-title { color: #6b4a00; }
     .honor-th-date { color: #6b5a3a; }
 
@@ -1088,6 +1090,7 @@
           <button class="filter-btn" onclick="filterSchedule('4분기')">4분기</button>
           <button class="filter-btn" onclick="filterSchedule('완료')">완료</button>
           <button class="filter-btn" onclick="filterSchedule('예정')">예정</button>
+          <button class="filter-btn" onclick="filterSchedule('취소')">취소</button>
         </div>
         <div class="table-container" style="max-height: 550px; overflow-y: auto;">
           <table>
@@ -1267,6 +1270,28 @@
 
     function localDateStr(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    // 한국 시간 기준 오늘 날짜 (YYYY-MM-DD)
+    function seoulTodayStr() {
+      try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+      catch (e) { return localDateStr(new Date()); }
+    }
+    // 진행 상태: 시트에 '완료'·'취소' 등을 적었으면 그 값을 따르고,
+    // 비어 있거나 '예정'이면 날짜가 지난 주(오늘 이전)를 자동으로 '완료'로 봐요
+    function effectiveStatus(s) {
+      const v = String(s.sheetStatus || '').trim();
+      if (v && v !== '예정') return v;
+      return (s.date && s.date < seoulTodayStr()) ? '완료' : '예정';
+    }
+    function applyStatuses() {
+      rawAnnual.forEach(s => {
+        if (s.sheetStatus === undefined) s.sheetStatus = (s.status === '예정' ? '' : (s.status || ''));
+        s.status = effectiveStatus(s);
+      });
+    }
+    function statusBadge(status) {
+      const cls = status === '완료' ? 'badge-status-done' : (status === '취소' ? 'badge-status-cancel' : 'badge-status-plan');
+      return `<span class="badge ${cls}">${status}</span>`;
     }
     function timeLabel(ms) {
       const d = new Date(ms);
@@ -1450,8 +1475,8 @@
     function renderThisWeekCard() {
       const box = document.getElementById('this-week-card');
       if (!box) return;
-      const todayStr = localDateStr(new Date());
-      const idx = rawAnnual.findIndex(s => s.date >= todayStr);
+      const todayStr = seoulTodayStr();
+      const idx = rawAnnual.findIndex(s => s.date >= todayStr && s.status !== '취소');
       if (idx === -1) { box.style.display = 'none'; return; }
       const s = rawAnnual[idx];
       const d = monthlyDetails[s.date] || {};
@@ -1478,6 +1503,7 @@
     }
 
     function renderUI() {
+      applyStatuses();
       const advCount = members.filter(m => m.dept === '어드벤처러').length;
       const pathCount = members.filter(m => m.dept === '패스파인더').length;
 
@@ -1542,7 +1568,7 @@
           </td>
           <td>${s.place}</td>
           <td>${(s.budget || 0).toLocaleString()}원</td>
-          <td><span class="badge ${s.status === '완료' ? 'badge-status-done' : 'badge-status-plan'}">${s.status}</span></td>
+          <td>${statusBadge(s.status)}</td>
           <td class="text-left wrap-text-full" style="color:var(--text-muted); font-size:13px;">
             <div>${s.note.replace(/[\n\r]/g, '<br>')}</div>
           </td>
@@ -1624,7 +1650,7 @@
              <div>${details.mat.replace(/[\n\r]/g, '<br>')}</div>
           </td>
           <td>${(item.budget || 0).toLocaleString()}원</td>
-          <td><span class="badge ${item.status === '완료' ? 'badge-status-done' : 'badge-status-plan'}">${item.status}</span></td>
+          <td>${statusBadge(item.status)}</td>
           <td class="text-left wrap-text-full" style="color:var(--accent-gold); font-size:14px;">
              <div>${details.memo.replace(/[\n\r]/g, '<br>')}</div>
           </td>
@@ -1750,7 +1776,7 @@
           <td class="sticky-col"><strong>${formatDateShort(s.date)}</strong></td>
           <td class="text-left truncate-text" style="font-weight:600; color:var(--text-strong);" title="${s.title.replace(/[\n\r]/g, ' ')}">${s.title.replace(/[\n\r]/g, ' ')}</td>
           <td style="color:var(--accent-gold); font-weight:bold;">${(s.budget || 0).toLocaleString()}원</td>
-          <td><span class="badge ${s.status === '완료' ? 'badge-status-done' : 'badge-status-plan'}">${s.status}</span></td>
+          <td>${statusBadge(s.status)}</td>
         </tr>
       `).join('');
 
@@ -1899,7 +1925,7 @@
           </td>
           <td>${item.teacher}</td>
           <td>${item.place}</td>
-          <td><span class="badge ${item.status === '완료' ? 'badge-status-done' : 'badge-status-plan'}">${item.status}</span></td>
+          <td>${statusBadge(item.status)}</td>
         </tr>
       `).join('');
 
@@ -2494,25 +2520,22 @@
                 const placeVal = r[placeCol] && r[placeCol].v ? String(r[placeCol].v).trim().replace(/[\n\r]/g, ' ').replace(/'/g, '`').replace(/"/g, '＂') : "소예배실";
                 const budgetVal = r[bdgCol] && r[bdgCol].v ? (parseInt(String(r[bdgCol].v).replace(/,/g, '')) || 0) : 0;
                 
-                const todayStr = new Date().toISOString().substring(0, 10);
-                let statusVal = dateVal <= todayStr ? "완료" : "예정";
-                if(r[stCol] && r[stCol].v) {
-                     statusVal = String(r[stCol].v).trim().replace(/[\n\r]/g, '');
-                }
+                const sheetStatusVal = (r[stCol] && r[stCol].v) ? String(r[stCol].v).trim().replace(/[\n\r]/g, '') : '';
+                const statusVal = effectiveStatus({ date: dateVal, sheetStatus: sheetStatusVal });
                 const noteVal = r[ntCol] && r[ntCol].v ? String(r[ntCol].v).trim().replace(/[\n\r]/g, ' ').replace(/'/g, '`').replace(/"/g, '＂') : "";
 
                 loadedAnnual.push({
                   no: noVal, date: dateVal,
                   q: quarterVal || (parseInt(dateVal.substring(5, 7)) <= 3 ? "1분기" : (parseInt(dateVal.substring(5, 7)) <= 6 ? "2분기" : (parseInt(dateVal.substring(5, 7)) <= 9 ? "3분기" : "4분기"))),
                   type: typeVal, title: titleVal, field: fieldVal, teacher: teacherVal,
-                  place: placeVal, budget: budgetVal, status: statusVal, note: noteVal
+                  place: placeVal, budget: budgetVal, status: statusVal, sheetStatus: sheetStatusVal, note: noteVal
                 });
               }
             }
             if (loadedAnnual.length > 0) rawAnnual = loadedAnnual;
             
             if (!selectedRundownDate && rawAnnual.length > 0) {
-              const todayStr = new Date().toISOString().substring(0, 10);
+              const todayStr = seoulTodayStr();
               const upcoming = rawAnnual.find(s => s.date >= todayStr);
               selectedRundownDate = upcoming ? upcoming.date : rawAnnual[rawAnnual.length - 1].date;
             }
@@ -2727,7 +2750,7 @@
 
         if (category === 'all') row.style.display = '';
         else if (category.includes('분기')) row.style.display = (q === category) ? '' : 'none';
-        else if (category === '완료' || category === '예정') row.style.display = (s === category) ? '' : 'none';
+        else if (category === '완료' || category === '예정' || category === '취소') row.style.display = (s === category) ? '' : 'none';
       });
     }
 
